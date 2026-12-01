@@ -1,305 +1,305 @@
 ---
 lab:
-  title: Use workflows as tools with the standard harness
-  module: Incorporate workflows to enhance agent behavior with the standard harness
-  description: In this lab, you will use Copilot to create an agent, create workflows, and add workflows as tools to the agent and to a topic.
-  duration: 60 minutes
+  title: Usar workflows como tools con standard harness
+  module: Incorporar workflows para mejorar el comportamiento del agente con standard harness
+  description: En este laboratorio, usará Copilot para crear un agente, crear workflows y agregar workflows como tools al agente y a un topic.
+  duration: 60 minutos
   level: 200
   islab: true
   primarytopics:
     - Microsoft Copilot Studio
 ---
 
-# Use workflows as tools with the standard harness
+# Usar workflows como tools con standard harness
 
-## Scenario
+## Escenario
 
-In this exercise, you will:
+En este ejercicio:
 
-- Create an agent
-- Create workflows
-- Add workflows as tools
-- Use tools in the agent and in topics
-- Test the agent
+- Creará un agente.
+- Creará workflows.
+- Agregará workflows como tools.
+- Usará tools en el agente y en topics.
+- Probará el agente.
 
-This exercise will take approximately **60** minutes to complete.
+Este ejercicio tardará aproximadamente **60** minutos en completarse.
 
-## What you will learn
+## Lo que aprenderá
 
-- How workflows enable agents to perform deterministic actions
-- How to configure workflows as tools
-- How to use workflows in a topic
+- Cómo permiten los workflows que los agentes realicen acciones deterministas.
+- Cómo configurar workflows como tools.
+- Cómo usar workflows en un topic.
 
-## High-level lab steps
+## Pasos generales del laboratorio
 
-- Create an agent using Copilot
-- Create a workflow to send a message to Microsoft Teams
-- Add the workflow as a tool to the agent
-- Create a workflow and add to a topic
+- Crear un agente mediante Copilot.
+- Crear un workflow para enviar un mensaje a Microsoft Teams.
+- Agregar el workflow como tool al agente.
+- Crear un workflow y agregarlo a un topic.
   
-## Prerequisites
+## Requisitos previos
 
-- Have a Microsoft Entra ID account
-- Have a Copilot Studio license or have signed up for a [free trial](https://go.microsoft.com/fwlink/p/?linkid=2252605).
-- Have access to a Power Platform environment and a solution where you can create agents and related assets.
-- Have access to Microsoft Teams and permission to post messages to a Teams channel.
-- You can use:
-  - the environment and **Lab Exercises** solution created in the **ILT Setup** lab, or
-  - your own existing environment and solution.
-- If you do not already have an environment and solution prepared, complete the steps in the **ILT Setup** lab before continuing.
+- Tener una cuenta de Microsoft Entra ID.
+- Tener una licencia de Copilot Studio o haberse registrado para una [prueba gratuita](https://go.microsoft.com/fwlink/p/?linkid=2252605).
+- Tener acceso a un entorno de Power Platform y a una solución en los que pueda crear agentes y recursos relacionados.
+- Tener acceso a Microsoft Teams y permiso para publicar mensajes en un canal de Teams.
+- Puede usar:
+  - el entorno y la solución **Lab Exercises** creados en el laboratorio **ILT Setup**, o
+  - su propio entorno y solución existentes.
+- Si todavía no tiene preparados un entorno y una solución, complete los pasos del laboratorio **ILT Setup** antes de continuar.
   
 > [!IMPORTANT]
-> You may notice a new Copilot Studio experience that is currently in preview. These labs use the current Copilot Studio interface, so some steps and screenshots may not match the preview experience. To follow the lab instructions successfully, use the Classic Copilot Studio UI experience throughout these exercises.
+> Es posible que observe una nueva experiencia de Copilot Studio que actualmente se encuentra en versión preliminar. Estos laboratorios usan la interfaz actual de Copilot Studio, por lo que algunos pasos y capturas de pantalla podrían no coincidir con la experiencia preliminar. Para seguir correctamente las instrucciones del laboratorio, use la experiencia de UI clásica de Copilot Studio durante estos ejercicios.
 
-## Key concept: Agent components and behavior
+## Concepto clave: Componentes y comportamiento del agente
 
-When generative orchestration is enabled, the agent can use instructions, knowledge, topics, and tools to generate responses dynamically. The agent can use tools to perform actions in external systems, retrieve data, and send messages. Tools are typically used for performing actions or retrieving external data, while topics guide structured conversational flows.
+Cuando la orquestación generativa está habilitada, el agente puede usar instrucciones, conocimiento, topics y tools para generar respuestas dinámicamente. El agente puede usar tools para realizar acciones en sistemas externos, recuperar datos y enviar mensajes. Las tools suelen usarse para realizar acciones o recuperar datos externos, mientras que los topics guían flujos de conversación estructurados.
 
-## Exercise 1 - Create an agent
+## Ejercicio 1: Crear un agente
 
-In this exercise, you will create a new agent using natural language to analyze, categorize, and prioritize tasks.
+En este ejercicio, creará un agente nuevo mediante lenguaje natural para analizar, clasificar y priorizar tareas.
 
-### Task 1.1 – Create an agent to analyze tasks
+### Tarea 1.1: Crear un agente para analizar tareas
 
-1. Navigate to the **Copilot Studio** home page `https://copilotstudio.microsoft.com/`.
+1. Vaya a la página principal de **Copilot Studio** en `https://copilotstudio.microsoft.com/`.
 
-1. Make sure you are in the **Copilot Studio** classic experience. If you are using the new **Copilot Studio** experience, select the ellipsis **(…)** next to your account in the lower-left corner, and then select **Open classic experience** before proceeding.
+1. Asegúrese de estar en la experiencia clásica de **Copilot Studio**. Si usa la nueva experiencia de **Copilot Studio**, seleccione los puntos suspensivos **(…)** situados junto a su cuenta en la esquina inferior izquierda y, después, seleccione **Open classic experience** antes de continuar.
 
-1. If the **Share feedback before opening the previous experience?** dialog appears, select **Skip feedback** to open the classic experience in a new tab.
+1. Si aparece el cuadro de diálogo **Share feedback before opening the previous experience?**, seleccione **Skip feedback** para abrir la experiencia clásica en una pestaña nueva.
 
-1. At the top of the page, verify that you are working in the environment you want to use for this exercise.
+1. En la parte superior de la página, compruebe que está trabajando en el entorno que desea usar para este ejercicio.
 
-1. Select **Agents** in the left-hand navigation.
+1. Seleccione **Agents** en el panel de navegación izquierdo.
 
-1. Select **+ Create blank agent**.
+1. Seleccione **+ Create blank agent**.
 
-   ![Screenshot of the agent settings dialog.](../media/agent-settings-dialog.png)
+   ![Captura de pantalla del cuadro de diálogo de configuración del agente.](../media/agent-settings-dialog.png)
 
-1. Enter `Analyze Task Agent` as the agent name.
+1. Escriba `Analyze Task Agent` como nombre del agente.
 
-1. Expand **Agent settings (Optional)**, if it is not already expanded.
+1. Expanda **Agent settings (Optional)** si aún no está expandido.
 
-1. Leave **English (United States)** set as the primary language for the agent.
+1. Mantenga **English (United States)** como idioma principal del agente.
 
-1. In the **Solution** drop-down, select **Lab Exercises** or another solution you want to use for this exercise.
+1. En la lista desplegable **Solution**, seleccione **Lab Exercises** u otra solución que desee usar para este ejercicio.
 
-1. Enter `analyzetaskagent` for the *Schema name*.
+1. Escriba `analyzetaskagent` en *Schema name*.
 
-1. Select **Create**.
+1. Seleccione **Create**.
 
-   Once your agent has been provisioned, you may proceed with configuring your agent.
+   Cuando se haya aprovisionado el agente, podrá continuar con su configuración.
 
-## Exercise 2 - Create a workflow tool
+## Ejercicio 2: Crear una tool de workflow
 
-In this exercise, you create a workflow that sends a message to Microsoft Teams. You will add this workflow to the agent.
+En este ejercicio, creará un workflow que envíe un mensaje a Microsoft Teams. Agregará este workflow al agente.
 
 > [!NOTE]
-> Agent responses, orchestration behavior, and tool usage may vary slightly from the screenshots shown in this lab depending on your tenant configuration and model behavior.
+> Las respuestas del agente, el comportamiento de orquestación y el uso de tools pueden variar ligeramente con respecto a las capturas de pantalla de este laboratorio, según la configuración del inquilino y el comportamiento del modelo.
 
-### Task 2.1 – Create the Send Message to Teams workflow
+### Tarea 2.1: Crear el workflow Send Message to Teams
 
-1. In Copilot Studio, select **Tools** in the left-hand navigation.
+1. En Copilot Studio, seleccione **Tools** en el panel de navegación izquierdo.
 
-   ![Screenshot of Tools registry page.](../media/copilot-studio-tools-registry.png)
+   ![Captura de pantalla de la página de registro de Tools.](../media/copilot-studio-tools-registry.png)
 
-1. Select **+ Add a tool** or **+ New tool**.
+1. Seleccione **+ Add a tool** o **+ New tool**.
 
-1. In the **Add Tool** dialog, select the **Agent flow** tile.
+1. En el cuadro de diálogo **Add Tool**, seleccione el mosaico **Agent flow**.
 
-1. Verify that the **When an agent calls the flow** trigger and the **Respond to the agent** action have been added to the workflow.
+1. Compruebe que el activador **When an agent calls the flow** y la acción **Respond to the agent** se hayan agregado al workflow.
 
-   ![Screenshot of a new workflow.](../media/workflow-new.png)
+   ![Captura de pantalla de un workflow nuevo.](../media/workflow-new.png)
 
-1. Select the trigger step **When an agent calls the flow** and select **+ Add an input**.
+1. Seleccione el paso del activador **When an agent calls the flow** y, después, **+ Add an input**.
 
-1. Select **Text**.
+1. Seleccione **Text**.
 
-1. Enter `Task Summary` for *Input* and `Analyzed tasks` for *Please enter your input*.
+1. Escriba `Task Summary` en *Input* y `Tareas analizadas` en *Please enter your input*.
 
-   ![Screenshot of trigger properties of the flow.](../media/workflow-trigger-step.png)
+   ![Captura de pantalla de las propiedades del activador del flujo.](../media/workflow-trigger-step.png)
 
-1. Select **Save draft** near the upper-right of the page.
+1. Seleccione **Save draft** cerca de la esquina superior derecha de la página.
 
-1. Select the **Overview** tab.
+1. Seleccione la pestaña **Overview**.
 
-1. In the **Details** section, select **Edit**.
+1. En la sección **Details**, seleccione **Edit**.
 
-   ![Screenshot of details properties of the flow.](../media/workflow-details.png)
+   ![Captura de pantalla de las propiedades de detalles del flujo.](../media/workflow-details.png)
 
-1. In the **Details** pane, update the **Flow name** to `Send Summary to Teams`.
+1. En el panel **Details**, cambie **Flow name** a `Send Summary to Teams`.
 
-1. For **Description**, enter `Post a message to Teams with the summary of the task analysis`.
+1. En **Description**, escriba `Publica en Teams un mensaje con el resumen del análisis de tareas`.
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 2.2 - Post to Teams action
+### Tarea 2.2: Acción para publicar en Teams
 
-1. Select the **Designer** tab.
+1. Seleccione la pestaña **Designer**.
 
-1. Select the **+** icon between the two steps in the workflow to insert a new action.
+1. Seleccione el icono **+** situado entre los dos pasos del workflow para insertar una acción nueva.
 
-1. Enter `Teams` in the **Search** field and select **See more** for the **Microsoft Teams** connector.
+1. Escriba `Teams` en el campo **Search** y seleccione **See more** para el conector **Microsoft Teams**.
 
-   ![Screenshot of searching for connector in the workflow.](../media/workflow-teams-connector.png)
+   ![Captura de pantalla de la búsqueda del conector en el workflow.](../media/workflow-teams-connector.png)
 
-1. Select the **Post message in a chat or channel** action.
+1. Seleccione la acción **Post message in a chat or channel**.
 
-1. Select **Sign in**.
+1. Seleccione **Sign in**.
 
    > [!NOTE]
-   > If you receive the error "Failed to create OAuth connection: ClientWarning: The browser has blocked the connection authentication popup window", select the **pop-up blocked** icon in the browser address bar and then select **Always allow pop-ups and redirects from `https://copilotstudio.microsoft.com`**.
+   > Si recibe el error "Failed to create OAuth connection: ClientWarning: The browser has blocked the connection authentication popup window", seleccione el icono de **pop-up blocked** en la barra de direcciones del explorador y, después, seleccione **Always allow pop-ups and redirects from `https://copilotstudio.microsoft.com`**.
 
-1. Select your account.
+1. Seleccione su cuenta.
 
-1. If the **Confirmation required** dialog appears, select the **I have verified this request and trust the source** checkbox, then select **Allow access**.
+1. Si aparece el cuadro de diálogo **Confirmation required**, active la casilla **I have verified this request and trust the source** y seleccione **Allow access**.
 
-1. For **Post as**, select **Flow bot**.
+1. En **Post as**, seleccione **Flow bot**.
 
-1. For **Post in**, select **Channel**.
+1. En **Post in**, seleccione **Channel**.
 
-1. For **Team**, select a team from the list, for example, **Contoso**.
+1. En **Team**, seleccione un equipo de la lista, por ejemplo, **Contoso**.
 
-1. For **Channel**, select a channel from the list, for example, **General**.
+1. En **Channel**, seleccione un canal de la lista, por ejemplo, **General**.
 
-1. For *Message* (or *Adaptive Card*, if displayed), use **Dynamic Content** to select **Task Summary**.
+1. En *Message* (o *Adaptive Card*, si aparece), use **Dynamic Content** para seleccionar **Task Summary**.
 
-   ![Screenshot of Teams action in the workflow.](../media/workflow-teams-action.png)
+   ![Captura de pantalla de la acción de Teams en el workflow.](../media/workflow-teams-action.png)
 
-### Task 2.3 - Response action
+### Tarea 2.3: Acción de respuesta
 
-1. Select the **Respond to the agent** node in the authoring canvas and select **+ Add an output**.
+1. Seleccione el nodo **Respond to the agent** en el lienzo de creación y, después, **+ Add an output**.
 
-1. Select **Text**.
+1. Seleccione **Text**.
 
-1. For *Enter a name*, enter `Message`.
+1. En *Enter a name*, escriba `Message`.
 
-1. For *Enter a value to respond with*, use **Dynamic Content** and select the **Message link** from the Teams action.
+1. En *Enter a value to respond with*, use **Dynamic Content** y seleccione el **Message link** de la acción de Teams.
 
-   ![Screenshot of the response action in the workflow.](../media/workflow-response-action.png)
+   ![Captura de pantalla de la acción de respuesta del workflow.](../media/workflow-response-action.png)
 
-1. Select **Save draft** near the upper-right of the page.
+1. Seleccione **Save draft** cerca de la esquina superior derecha de la página.
 
-1. Select **Publish** near the upper-right of the page.
+1. Seleccione **Publish** cerca de la esquina superior derecha de la página.
 
-1. In Copilot Studio, select **Tools** in the left-hand navigation to verify the workflow status is **Ready**.
+1. En Copilot Studio, seleccione **Tools** en el panel de navegación izquierdo para comprobar que el estado del workflow sea **Ready**.
 
-### Task 2.4 - Add workflow as a tool to the agent
+### Tarea 2.4: Agregar el workflow como tool al agente
 
-1. Select **Agents** from the left navigation pane.
+1. Seleccione **Agents** en el panel de navegación izquierdo.
 
-1. Open the **Task Analysis** agent.
+1. Abra el agente **Task Analysis**.
 
-1. Select the **Tools** tab.
+1. Seleccione la pestaña **Tools**.
 
-1. Select **+ Add a tool**. In some experiences, this option appears as **+ New tool**.
+1. Seleccione **+ Add a tool**. En algunas experiencias, esta opción aparece como **+ New tool**.
 
-1. In the **Add tool** dialog, select the **Flow** filter.
+1. En el cuadro de diálogo **Add tool**, seleccione el filtro **Flow**.
 
-   ![Screenshot of adding a workflow as a tool.](../media/workflow-add-tool.png)
+   ![Captura de pantalla de la adición de un workflow como tool.](../media/workflow-add-tool.png)
 
-1. Select the **Send Summary to Teams** workflow.
+1. Seleccione el workflow **Send Summary to Teams**.
 
-1. Select **Add and configure**.
+1. Seleccione **Add and configure**.
 
-1. In the **Details** section, for **Description**, enter `Sends a summary of the completed task analysis to a Microsoft Teams channel`.
+1. En la sección **Details**, en **Description**, escriba `Envía un resumen del análisis de tareas completado a un canal de Microsoft Teams`.
 
-1. Expand **Additional details**, then select and enter the following:
+1. Expanda **Additional details** y, después, seleccione o escriba lo siguiente:
 
    - **When this tool may be used**: Agent may use this tool at any time
    - **Ask the end user before running**: No
    - **Credentials to use**: End user credentials
-   - **Description**: `Please sign in to notify Teams`
+   - **Description**: `Inicia sesión para notificar a Teams`
 
-1. In the **Inputs** section, for *Fill using* select **Dynamically fill with AI**.
+1. En la sección **Inputs**, en *Fill using*, seleccione **Dynamically fill with AI**.
   
-   This allows the agent to determine the appropriate input value dynamically from the conversation context.
+   Esto permite que el agente determine dinámicamente el valor de entrada adecuado a partir del contexto de la conversación.
 
-1. In the **Completion** section, for **After running**, select **Write the response with generative AI**.
+1. En la sección **Completion**, en **After running**, seleccione **Write the response with generative AI**.
 
-   ![Screenshot of the configuration of workflow as a tool.](../media/workflow-tool-configuration.png)
+   ![Captura de pantalla de la configuración del workflow como tool.](../media/workflow-tool-configuration.png)
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 2.5 - Add agent instructions
+### Tarea 2.5: Agregar instrucciones al agente
 
-1. Select the **Overview** tab.
+1. Seleccione la pestaña **Overview**.
 
-1. In the **Instructions** section, select **Edit**.
+1. En la sección **Instructions**, seleccione **Edit**.
 
-1. Enter the following instructions. Where the text shows a placeholder such as `<Send Summary to Teams>`, don't type the placeholder. Instead, type `/`, and then select the **Send Summary to Teams** tool from the list so that the tool is inserted as a reference:
+1. Escriba las siguientes instrucciones. Cuando el texto muestre un marcador de posición como `<Send Summary to Teams>`, no escriba el marcador. En su lugar, escriba `/` y seleccione la tool **Send Summary to Teams** en la lista para insertarla como referencia:
 
   ```prompt
-   # Purpose
-   The purpose of this agent is to analyze, categorize, and prioritize tasks, and to send a summary of the analysis to a Microsoft Teams channel.
+   # Propósito
+   El propósito de este agente es analizar, clasificar y priorizar tareas, y enviar un resumen del análisis a un canal de Microsoft Teams.
 
-   # General guidelines
-   - Maintain a professional and supportive tone.
-   - Always use the topics and tools listed below. Don't answer from your own knowledge.
+   # Directrices generales
+   - Mantén un tono profesional y comprensivo.
+   - Usa siempre los topics y tools que se indican a continuación. No respondas basándote en tu propio conocimiento.
 
-   # Skills
-   - Use the <Send Summary to Teams> tool to post a summary of the task analysis to Microsoft Teams.
+   # Aptitudes
+   - Usa la tool <Send Summary to Teams> para publicar un resumen del análisis de tareas en Microsoft Teams.
 
-   # Step-by-step instructions
-   1. Analyze tasks
-      - Categorize and prioritize the tasks that the user provides.
-   2. Send the results
-      - Use the <Send Summary to Teams> tool when the task analysis is complete.
+   # Instrucciones paso a paso
+   1. Analizar tareas
+      - Clasifica y prioriza las tareas que proporciona el usuario.
+   2. Enviar los resultados
+      - Usa la tool <Send Summary to Teams> cuando finalice el análisis de tareas.
    ```
 
-   ![Screenshot of referencing the workflow tool in the agent instructions.](../media/workflow-add-tool-to-instructions.png)
+   ![Captura de pantalla de la referencia a la tool de workflow en las instrucciones del agente.](../media/workflow-add-tool-to-instructions.png)
 
-5. Select **Save**.
+5. Seleccione **Save**.
 
-### Task 2.6 - Test the workflow tool in the agent
+### Tarea 2.6: Probar la tool de workflow en el agente
 
-1. Select the **Test** icon in the upper-right of the page to open the testing pane.
+1. Seleccione el icono **Test** en la esquina superior derecha de la página para abrir el panel de pruebas.
 
-1. In the **Test** pane, select the ellipsis (**...**) next to the variables **{x}** icon, and toggle **Show activity map when testing** to **On** and **Track between topics** to **Off**.
+1. En el panel **Test**, seleccione los puntos suspensivos (**...**) situados junto al icono de variables **{x}**, cambie **Show activity map when testing** a **On** y **Track between topics** a **Off**.
 
    ![Show activity map.](../media/show-activity-map.png)
 
-1. At the top of the **Test** pane, select the **Start new test session** icon **+**.
+1. En la parte superior del panel **Test**, seleccione el icono **Start new test session** **+**.
 
-1. When the **Conversation Start** message appears, your agent will start a conversation. In response, let's try to trigger the topic that you've created:
+1. Cuando aparezca el mensaje **Conversation Start**, el agente iniciará una conversación. Como respuesta, intente activar el topic que creó:
 
-   `Analyze this list of tasks 1. Build an agent, 2. Test an agent, 3. Deploy an agent`
+   `Analiza esta lista de tareas: 1. Crear un agente, 2. Probar un agente, 3. Implementar un agente`
 
-1. If prompted to connect to Microsoft Teams, select **Allow**.
+1. Si se le solicita conectarse a Microsoft Teams, seleccione **Allow**.
 
-   ![Screenshot of the workflow tool used when testing the agent.](../media/workflow-test-agent-tool.png)
+   ![Captura de pantalla de la tool de workflow usada al probar el agente.](../media/workflow-test-agent-tool.png)
 
-1. In a new browser tab, navigate to `https://teams.cloud.microsoft/` and sign in if prompted.
+1. En una pestaña nueva del explorador, vaya a `https://teams.cloud.microsoft/` e inicie sesión si se le solicita.
 
-1. Navigate to the Team and channel you selected earlier in the workflow and verify the task analysis summary was posted to the Teams channel.
+1. Vaya al equipo y al canal que seleccionó anteriormente en el workflow y compruebe que el resumen del análisis de tareas se haya publicado en el canal de Teams.
 
-   ![Screenshot of the message in Teams.](../media/workflow-test-agent-teams.png)
+   ![Captura de pantalla del mensaje en Teams.](../media/workflow-test-agent-teams.png)
 
-## Exercise 3 - Create a workflow tool that analyzes an Excel file in a topic
+## Ejercicio 3: Crear una tool de workflow que analice un archivo de Excel en un topic
 
-In this exercise, you will use Copilot to create a topic from a description, create a workflow tool that analyzes the tasks in an Excel file, and call the tool from a topic.
+En este ejercicio, usará Copilot para crear un topic a partir de una descripción, creará una tool de workflow que analice las tareas de un archivo de Excel y llamará a la tool desde un topic.
 
-### Task 3.1 - Create an Excel file
+### Tarea 3.1: Crear un archivo de Excel
 
 > [!NOTE]
-> If you have issues creating this spreadsheet you can download a copy from this link [Download the file](../../Allfiles/Operations%20tasks.xlsx)
+> Si tiene problemas para crear esta hoja de cálculo, puede descargar una copia desde este enlace: [Descargar el archivo](../../Allfiles/Operations%20tasks.xlsx).
 
-1. In Copilot Studio, select the **App launcher** icon in the upper-left corner, then select **OneDrive**.
+1. En Copilot Studio, seleccione el icono **App launcher** en la esquina superior izquierda y, después, **OneDrive**.
 
-   ![Screenshot of App Launcher.](../media/copilot-studio-app-launcher.png)
+   ![Captura de pantalla de App Launcher.](../media/copilot-studio-app-launcher.png)
 
-1. If prompted, skip any welcome messages.
+1. Si se le solicita, omita los mensajes de bienvenida.
 
-1. Select **+ Create or upload**.
+1. Seleccione **+ Create or upload**.
 
-1. Select **Excel workbook**.
+1. Seleccione **Excel workbook**.
 
-   ![Screenshot of creating a file in OneDrive.](../media/onedrive-create.png)
+   ![Captura de pantalla de la creación de un archivo en OneDrive.](../media/onedrive-create.png)
 
-1. In the upper-left of the **Excel workbook**, rename the file by selecting **Book** and entering `Operations tasks`.
+1. En la esquina superior izquierda del **Excel workbook**, cambie el nombre del archivo seleccionando **Book** y escribiendo `Operations tasks`.
 
-   ![Screenshot of renaming a file in OneDrive.](../media/onedrive-rename.png)
+   ![Captura de pantalla del cambio de nombre de un archivo en OneDrive.](../media/onedrive-rename.png)
 
-1. Create the following columns in the first row:
+1. Cree las siguientes columnas en la primera fila:
 
    - `Reference`
    - `Title`
@@ -308,246 +308,246 @@ In this exercise, you will use Copilot to create a topic from a description, cre
    - `Priority`
    - `Status`
 
-1. In the second row, enter for the first task:
+1. En la segunda fila, escriba los datos de la primera tarea:
 
    - `OPS-001`
-   - `Server Patch Update`
-   - `Apply monthly security patches to production servers`
+   - `Actualización de parches del servidor`
+   - `Aplicar los parches de seguridad mensuales a los servidores de producción`
    - `IT Operations`
    - `High`
    - `Open`
 
-1. In the third row, enter for the second task:
+1. En la tercera fila, escriba los datos de la segunda tarea:
 
    - `OPS-002`
-   - `Backup Validation`
-   - `Verify nightly backups completed successfully`
+   - `Validación de copias de seguridad`
+   - `Comprobar que las copias de seguridad nocturnas finalizaron correctamente`
    - `Infrastructure Team`
    - `Medium`
    - `In Progress`
 
-1. In the fourth row, enter for the third task:
+1. En la cuarta fila, escriba los datos de la tercera tarea:
 
    - `OPS-003`
-   - `Access Review`
-   - `Review and remove inactive user accounts`
+   - `Revisión de acceso`
+   - `Revisar y eliminar las cuentas de usuario inactivas`
    - `Security Team`
    - `High`
    - `Open`
 
-1. In the fifth row, enter for the fourth task:
+1. En la quinta fila, escriba los datos de la cuarta tarea:
 
    - `OPS-004`
-   - `Incident Report`
-   - `Document root cause for recent service outage`
+   - `Informe de incidente`
+   - `Documentar la causa raíz de la reciente interrupción del servicio`
    - `Service Desk`
    - `Medium`
    - `Completed`
 
-   ![Screenshot of tasks in a file in OneDrive.](../media/onedrive-tasks.png)
+   ![Captura de pantalla de las tareas en un archivo de OneDrive.](../media/onedrive-tasks.png)
 
-1. Select the rows and columns containing data (A1:F5), and in the toolbar select the **Insert** tab, and select **Table**, check the box **My table has headers**, then select **OK**.
+1. Seleccione las filas y columnas que contienen datos (A1:F5); en la barra de herramientas, seleccione la pestaña **Insert** y, después, **Table**; active la casilla **My table has headers** y seleccione **OK**.
 
-1. Select the **Table Design** tab and in the upper-left change the name of the table from *Table1* to **`Tasks`**.
+1. Seleccione la pestaña **Table Design** y, en la esquina superior izquierda, cambie el nombre de la tabla de *Table1* a **`Tasks`**.
 
-   ![Screenshot of tasks as a table in a file in OneDrive.](../media/onedrive-tasks-table.png)
+   ![Captura de pantalla de las tareas como tabla en un archivo de OneDrive.](../media/onedrive-tasks-table.png)
 
-1. Close the browser tab containing the Excel workbook.
+1. Cierre la pestaña del explorador que contiene el libro de Excel.
 
-1. In OneDrive, select **My files** and verify that the Operations tasks Excel workbook is listed.
+1. En OneDrive, seleccione **My files** y compruebe que el libro de Excel Operations tasks aparezca en la lista.
 
-1. Close the OneDrive browser tab.
+1. Cierre la pestaña de OneDrive del explorador.
 
-### Task 3.2 – Create the Analyze Excel tasks workflow
+### Tarea 3.2: Crear el workflow Analyze Excel tasks
 
-1. In Copilot Studio, in the left-hand navigation, select **Tools**.
+1. En Copilot Studio, seleccione **Tools** en el panel de navegación izquierdo.
 
-1. Select **+ Add a tool**. In some experiences, this option appears as **+ New tool**.
+1. Seleccione **+ Add a tool**. En algunas experiencias, esta opción aparece como **+ New tool**.
 
-1. In the **Add tool** dialog, select the **Agent flow** tile.
+1. En el cuadro de diálogo **Add tool**, seleccione el mosaico **Agent flow**.
 
-1. Verify that the **When an agent calls the flow** trigger and the **Respond to the agent** action have been added to the workflow.
+1. Compruebe que el activador **When an agent calls the flow** y la acción **Respond to the agent** se hayan agregado al workflow.
 
-1. Select the trigger step **When an agent calls the flow** and select **+ Add an input**.
+1. Seleccione el paso del activador **When an agent calls the flow** y, después, **+ Add an input**.
 
-1. Select **Text**.
+1. Seleccione **Text**.
 
-1. Enter `Priority` for *Input* and `Priority of Tasks` for *Please enter your input*.
+1. Escriba `Priority` en *Input* y `Prioridad de las tareas` en *Please enter your input*.
 
-1. Select **Save draft** near the upper-right of the page.
+1. Seleccione **Save draft** cerca de la esquina superior derecha de la página.
 
-1. Select the **Overview** tab.
+1. Seleccione la pestaña **Overview**.
 
-1. In the **Details** section, select **Edit**.
+1. En la sección **Details**, seleccione **Edit**.
 
-1. In the **Details** pane, update **Flow name** to `Get Task List`.
+1. En el panel **Details**, cambie **Flow name** a `Get Task List`.
 
-1. For **Description**, enter `Retrieve a list of tasks with a matching priority`.
+1. En **Description**, escriba `Recupera una lista de tareas con una prioridad coincidente`.
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-1. Select the **Designer** tab.
+1. Seleccione la pestaña **Designer**.
 
-1. Select the **+** icon between the two steps in the workflow to insert a new action.
+1. Seleccione el icono **+** situado entre los dos pasos del workflow para insertar una acción nueva.
 
-1. Enter `Excel` in the **Search** field and select **See more** for the **Excel Online (Business)** connector.
+1. Escriba `Excel` en el campo **Search** y seleccione **See more** para el conector **Excel Online (Business)**.
 
-1. Select the **List rows present in a table** action.
+1. Seleccione la acción **List rows present in a table**.
 
-1. Select **Sign in** to create a connection.
+1. Seleccione **Sign in** para crear una conexión.
 
-1. In the **Sign into your account** dialog, select the account you are using for this lab environment (such as **MOD Administrator**). If prompted, select the **I have verified this request and trust the source** checkbox, and select **Allow access**.
+1. En el cuadro de diálogo **Sign into your account**, seleccione la cuenta que usa para este entorno de laboratorio (por ejemplo, **MOD Administrator**). Si se le solicita, active la casilla **I have verified this request and trust the source** y seleccione **Allow access**.
 
-1. For **Location** select **OneDrive for Business**.
+1. En **Location**, seleccione **OneDrive for Business**.
 
-1. For **Document library** select **OneDrive**.
+1. En **Document library**, seleccione **OneDrive**.
 
-1. For **File** browse and select the **Operations tasks** workbook.
+1. En **File**, busque y seleccione el libro **Operations tasks**.
 
-1. For **Table** select **Tasks**.
+1. En **Table**, seleccione **Tasks**.
 
-   ![Screenshot of Excel action in the workflow.](../media/onedrive-action.png)
+   ![Captura de pantalla de la acción de Excel en el workflow.](../media/onedrive-action.png)
 
-1. Select **Show all**.
+1. Seleccione **Show all**.
 
-1. For **Filter query**, enter `Priority eq ''`.
+1. En **Filter query**, escriba `Priority eq ''`.
 
-1. Move the cursor between the two single quotes and use **Dynamic content** to insert the **Priority** input parameter.
+1. Coloque el cursor entre las dos comillas simples y use **Dynamic content** para insertar el parámetro de entrada **Priority**.
 
-   ![Screenshot of Excel filter in the workflow.](../media/onedrive-action-filter.png)
+   ![Captura de pantalla del filtro de Excel en el workflow.](../media/onedrive-action-filter.png)
 
-1. Select the **Respond to the agent** node in the authoring canvas and select **+ Add an output**.
+1. Seleccione el nodo **Respond to the agent** en el lienzo de creación y, después, **+ Add an output**.
 
-1. Select **Text**.
+1. Seleccione **Text**.
 
-1. For *Enter a name*, enter `Task list`.
+1. En *Enter a name*, escriba `Task list`.
 
-1. For *Enter a value to respond with*, select the field, and then select the **Expression** (**fx**) option. Enter the following expression to convert the returned rows into text that matches the **Text** output type, and then select **Add**:
+1. En *Enter a value to respond with*, seleccione el campo y, después, la opción **Expression** (**fx**). Escriba la siguiente expresión para convertir las filas devueltas en texto que coincida con el tipo de salida **Text** y seleccione **Add**:
 
    `string(outputs('List_rows_present_in_a_table')?['body/value'])`
 
-1. Select **Save draft** near the upper-right of the page.
+1. Seleccione **Save draft** cerca de la esquina superior derecha de la página.
 
-1. Select **Publish** near the upper-right of the page.
+1. Seleccione **Publish** cerca de la esquina superior derecha de la página.
 
-1. Select **Tools** in the left-hand navigation to verify the workflow status is **Ready**.
+1. Seleccione **Tools** en el panel de navegación izquierdo para comprobar que el estado del workflow sea **Ready**.
 
-### Task 3.3 – Add a topic to the agent
+### Tarea 3.3: Agregar un topic al agente
 
-1. Select **Agents** from the left navigation pane.
+1. Seleccione **Agents** en el panel de navegación izquierdo.
 
-1. Open the **Task Analysis** agent.
+1. Abra el agente **Task Analysis**.
 
-1. Select the **Topics** tab.
+1. Seleccione la pestaña **Topics**.
 
-1. Select **+ Add a topic** and select **Add from description with Copilot**. A new dialog window appears.
+1. Seleccione **+ Add a topic** y, después, **Add from description with Copilot**. Aparecerá una ventana de diálogo nueva.
 
-1. In the **Name your topic** text box, enter **`Priority Tasks`**.
+1. En el cuadro de texto **Name your topic**, escriba **`Priority Tasks`**.
 
-1. In the **Create a topic to...** text box, enter `Ask the user to choose a priority from a list containing High, Medium, and Low`.
+1. En el cuadro de texto **Create a topic to...**, escriba `Pedir al usuario que elija una prioridad de una lista que contenga High, Medium y Low`.
 
-1. Select **Create**.
+1. Seleccione **Create**.
 
-   ![Screenshot of topic with a question node.](../media/topic-question-node.png)
+   ![Captura de pantalla del topic con un nodo de pregunta.](../media/topic-question-node.png)
 
-1. Select the **Priority** variable in the bottom of the question node to open **Variables properties**.
+1. Seleccione la variable **Priority** en la parte inferior del nodo de pregunta para abrir **Variables properties**.
 
-1. Under **Usage** select **Global (any topic can access)**.
+1. En **Usage**, seleccione **Global (any topic can access)**.
 
-   ![Screenshot of global variable for a question node.](../media/variable-global.png)
+   ![Captura de pantalla de la variable global de un nodo de pregunta.](../media/variable-global.png)
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 3.4 - Add workflow as a tool
+### Tarea 3.4: Agregar el workflow como tool
 
-1. Select **Agents** from the left navigation pane.
+1. Seleccione **Agents** en el panel de navegación izquierdo.
 
-1. Open the **Task Analysis** agent.
+1. Abra el agente **Task Analysis**.
 
-1. Select the **Tools** tab.
+1. Seleccione la pestaña **Tools**.
 
-1. Select **+ Add a tool**.
+1. Seleccione **+ Add a tool**.
 
-1. In the **Add tool** dialog, select the **Flow** filter.
+1. En el cuadro de diálogo **Add tool**, seleccione el filtro **Flow**.
 
-1. Select the **Get Task List** workflow.
+1. Seleccione el workflow **Get Task List**.
 
-1. Select **Add and configure**.
+1. Seleccione **Add and configure**.
 
-1. In the **Details** section, for **Description** enter `Retrieves a list of tasks for a specified priority`.
+1. En la sección **Details**, en **Description**, escriba `Recupera una lista de tareas para una prioridad especificada`.
 
-1. Expand **Additional details** and select or enter the following:
+1. Expanda **Additional details** y seleccione o escriba lo siguiente:
 
    - **When this tool may be used**: Only when referenced by topics or agents
    - **Ask the end user before running**: No
    - **Credentials to use**: End user credentials
-   - **Description**: *`Please sign in to retrieve tasks`*
+   - **Description**: *`Inicia sesión para recuperar tareas`*
 
-1. In the **Inputs** section, for **Fill using** select **Custom value** and select the **Priority** global variable.
+1. En la sección **Inputs**, en **Fill using**, seleccione **Custom value** y elija la variable global **Priority**.
 
-   ![Screenshot of the inputs of workflow as a tool.](../media/workflow-tool-inputs.png)
+   ![Captura de pantalla de las entradas del workflow como tool.](../media/workflow-tool-inputs.png)
 
-1. Select the ellipsis (**...**) next to the **Global.Priority** value, select **Formula** (**fx**), enter `Text(Global.Priority)`, and then select **Insert**. The **Priority** question stores a choice value, and the workflow requires text, so this formula converts the value and prevents a type mismatch error.
+1. Seleccione los puntos suspensivos (**...**) situados junto al valor **Global.Priority**, seleccione **Formula** (**fx**), escriba `Text(Global.Priority)` y, después, seleccione **Insert**. La pregunta **Priority** almacena un valor de opción y el workflow requiere texto, por lo que esta fórmula convierte el valor y evita un error de incompatibilidad de tipos.
 
-1. In the **Completion** section, for **After running**, select **Write the response with generative AI**.
+1. En la sección **Completion**, en **After running**, seleccione **Write the response with generative AI**.
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 3.5 - Add workflow tool to the topic
+### Tarea 3.5: Agregar la tool de workflow al topic
 
-1. Select the **Topics** tab.
+1. Seleccione la pestaña **Topics**.
 
-1. Select the **Priority Tasks** topic.
+1. Seleccione el topic **Priority Tasks**.
 
-1. Under the **Question** node, select the **+** icon, select **Add a tool**, select the **Tool** tab, and then select the **Get Task List** tool.
+1. Debajo del nodo **Question**, seleccione el icono **+**, seleccione **Add a tool**, seleccione la pestaña **Tool** y, después, la tool **Get Task List**.
 
-   ![Screenshot of adding a workflow as a tool to a topic.](../media/topic-add-tool.png)
+   ![Captura de pantalla de la adición de una tool de workflow a un topic.](../media/topic-add-tool.png)
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 3.6 - Update agent instructions with the topic
+### Tarea 3.6: Actualizar las instrucciones del agente con el topic
 
-1. Select the **Overview** tab.
+1. Seleccione la pestaña **Overview**.
 
-1. In the **Instructions** section, select **Edit**.
+1. En la sección **Instructions**, seleccione **Edit**.
 
-1. In the *# Skills* section, add a new line, enter `- Use the `, type `/`, select the **Priority Tasks** topic, and then enter ` topic to get the task list.`
+1. En la sección *# Aptitudes*, agregue una línea nueva, escriba `- Usa el `, escriba `/`, seleccione el topic **Priority Tasks** y, después, escriba ` para obtener la lista de tareas.`.
 
-1. In the *# Step-by-step instructions* section, under **1. Analyze tasks**, add a new line, enter `- Use the `, type `/`, select the **Priority Tasks** topic, and then enter ` topic to get the task list.`
+1. En la sección *# Instrucciones paso a paso*, debajo de **1. Analizar tareas**, agregue una línea nueva, escriba `- Usa el `, escriba `/`, seleccione el topic **Priority Tasks** y, después, escriba ` para obtener la lista de tareas.`.
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-### Task 3.7 - Test the workflow tools
+### Tarea 3.7: Probar las tools de workflow
 
-1. Select the **Test** icon in the upper-right of the page to open the testing pane.
+1. Seleccione el icono **Test** en la esquina superior derecha de la página para abrir el panel de pruebas.
 
-1. In the **Test** pane, select the ellipsis (**...**) next to the variables **{x}** icon, and toggle **Show activity map when testing** to **Off** and **Track between topics** to **On**.
+1. En el panel **Test**, seleccione los puntos suspensivos (**...**) situados junto al icono de variables **{x}**, cambie **Show activity map when testing** a **Off** y **Track between topics** a **On**.
 
-1. At the top of the **Test** pane, select the **Start new test session** icon **+**.
+1. En la parte superior del panel **Test**, seleccione el icono **Start new test session** **+**.
 
-1. When the **Conversation Start** message appears, your agent will start a conversation. In response, let's try to trigger the topic that you've created:
+1. Cuando aparezca el mensaje **Conversation Start**, el agente iniciará una conversación. Como respuesta, intente activar el topic que creó:
 
-   `Analyze the task list`
+   `Analiza la lista de tareas`
 
-1. The **Priority Tasks** topic will be shown.
+1. Se mostrará el topic **Priority Tasks**.
 
    > [!NOTE]
-   > If the agent answers without opening the **Priority Tasks** topic, verify on the **Overview** tab that the agent instructions reference the **Priority Tasks** topic and the **Send Summary to Teams** tool as inserted references, and then start a new test session.
+   > Si el agente responde sin abrir el topic **Priority Tasks**, compruebe en la pestaña **Overview** que las instrucciones del agente hagan referencia al topic **Priority Tasks** y a la tool **Send Summary to Teams** como referencias insertadas y, después, inicie una sesión de prueba nueva.
 
-1. Select **Medium**.
+1. Seleccione **Medium**.
 
-1. If prompted to connect to **Excel Online (Business)**, select **Allow**.
+1. Si se le solicita conectarse a **Excel Online (Business)**, seleccione **Allow**.
 
-1. The **test** pane should contain two tasks.
+1. El panel **test** debe contener dos tareas.
 
-   ![Screenshot of the workflow tool used when testing the agent.](../media/workflow-test-topic-tool.png)
+   ![Captura de pantalla de la tool de workflow usada al probar el agente.](../media/workflow-test-topic-tool.png)
 
-1. In a new browser tab, navigate to `https://teams.cloud.microsoft/` and sign in if prompted.
+1. En una pestaña nueva del explorador, vaya a `https://teams.cloud.microsoft/` e inicie sesión si se le solicita.
 
-1. Navigate to the Team and channel you selected earlier and review the two tasks posted to the channel.
+1. Vaya al equipo y al canal que seleccionó anteriormente y revise las dos tareas publicadas en el canal.
 
-   ![Screenshot of the message in Teams.](../media/workflow-test-topic-teams.png)
+   ![Captura de pantalla del mensaje en Teams.](../media/workflow-test-topic-teams.png)
 
-## Summary
+## Resumen
 
-In this lab, you created workflow tools that are called by the agent using generative AI and from a topic.
+En este laboratorio, creó tools de workflow a las que el agente llama mediante IA generativa y desde un topic.

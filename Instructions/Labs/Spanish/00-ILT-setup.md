@@ -1,129 +1,129 @@
 ---
 lab:
-  title: ILT Setup
-  module: Introduction
-  description: In this exercise, you will access the Microsoft Copilot Studio portal and create an environment and solution to use throughout the remaining labs.
-  duration: 10 minutes
+  title: Configuración de ILT
+  module: Introducción
+  description: En este ejercicio, accederá al portal de Microsoft Copilot Studio y creará un entorno y una solución que utilizará durante el resto de los laboratorios.
+  duration: 10 minutos
   level: 200
   islab: true
   primarytopics:
     - Microsoft Copilot
     - Microsoft Copilot Studio
 ---
-# ILT Setup
+# Configuración de ILT
 
-## Exercise 1 - Create a Power Platform environment
+## Ejercicio 1: Crear un entorno de Power Platform
 
-### Task 1.1 - Power Platform Admin Center
+### Tarea 1.1: Power Platform Admin Center
 
-Before you start the lab exercises, you must create a development environment for you to work in.
+Antes de comenzar los ejercicios de laboratorio, debe crear un entorno de desarrollo en el que pueda trabajar.
 
-1. Open a web browser, navigate to `https://admin.powerplatform.microsoft.com/manage/environments`, and sign in using your credentials for this exercise.
+1. Abra un explorador web, vaya a `https://admin.powerplatform.microsoft.com/manage/environments` e inicie sesión con las credenciales correspondientes a este ejercicio.
 
-1. If prompted, choose the option to stay signed in.
+1. Si se le solicita, elija la opción para mantener la sesión iniciada.
 
-1. Close any pop-up messages that are displayed.
+1. Cierre todos los mensajes emergentes que aparezcan.
 
-### Task 1.2 - Add Dataverse to the default environment
+### Tarea 1.2: Agregar Dataverse al entorno predeterminado
 
-1. Select the ellipsis (**...**) for the **default** environment (for example, **Contoso (default)**) and select **Add Dataverse**.
+1. Seleccione los puntos suspensivos (**...**) del entorno **default** (por ejemplo, **Contoso (default)**) y seleccione **Add Dataverse**.
 
-   ![Add Dataverse to the default environment in the Power Platform Admin center.](../media/add-dataverse.png)
+   ![Agregar Dataverse al entorno predeterminado en Power Platform Admin Center.](../media/add-dataverse.png)
 
-1. Leave all of the default settings and select **Add**.
+1. Mantenga toda la configuración predeterminada y seleccione **Add**.
 
-### Task 1.3 - Create a new environment
+### Tarea 1.3: Crear un entorno nuevo
 
-1. In the **Environments** page, select **+ New** to create a new environment with the following settings:
+1. En la página **Environments**, seleccione **+ New** para crear un entorno nuevo con la siguiente configuración:
    - **Type**: Trial
    - **Macro Region Geography**: North America
-   - **Name**: *Your name*
+   - **Name**: *Su nombre*
 
-   ![Create an environment in the Power Platform Admin center.](../media/create-environment.png)
+   ![Crear un entorno en Power Platform Admin Center.](../media/create-environment.png)
 
-1. Expand **Change default settings** and configure the following:
+1. Expanda **Change default settings** y configure lo siguiente:
    - **Environment group**: None
    - **Make this a Managed Environment**: No
    - **Get new features early**: No
    - **Add a Dataverse data store?**: Yes
    
-1. Select **Next** and in the **Add Dataverse** section:
+1. Seleccione **Next** y, en la sección **Add Dataverse**:
    - **Language**: English (United States)
    - **Currency**: USD ($)
    - **Security group**: None
    - **Deploy sample apps and data?**: No
 
-1. Select **Save** and wait until the state of your environment is **Ready** (you can use the **Refresh** button to update the display).
+1. Seleccione **Save** y espere hasta que el estado de su entorno sea **Ready** (puede usar el botón **Refresh** para actualizar la pantalla).
 
    > [!NOTE]
-   > Environment provisioning can take several minutes depending on tenant configuration.
+   > El aprovisionamiento del entorno puede tardar varios minutos, según la configuración del inquilino.
 
-   ![Environment created in the Power Platform Admin center.](../media/environment-created.png)
+   ![Entorno creado en Power Platform Admin Center.](../media/environment-created.png)
 
-1. In a new browser tab, navigate to `https://copilotstudio.microsoft.com/` and sign in if prompted.
+1. En una pestaña nueva del explorador, vaya a `https://copilotstudio.microsoft.com/` e inicie sesión si se le solicita.
 
    > [!NOTE]  
-   > If you experience issues loading Copilot Studio on your environment:
-   > - First, capture your environment ID (GUID) from the Power Platform admin center:
-   >   1. Open the environment you created at `https://admin.powerplatform.microsoft.com/manage/environments`.
-   >   2. Locate the environment ID in the URL (a long string such as `12345678-90ab-cdef-1234-567890abcdef`).
-   >   3. Copy and save this value.
-   > - Then try accessing your environment directly by pasting your ID into the following URL:
+   > Si tiene problemas para cargar Copilot Studio en su entorno:
+   > - Primero, obtenga el identificador del entorno (GUID) en Power Platform Admin Center:
+   >   1. Abra el entorno que creó en `https://admin.powerplatform.microsoft.com/manage/environments`.
+   >   2. Localice el identificador del entorno en la dirección URL (una cadena larga como `12345678-90ab-cdef-1234-567890abcdef`).
+   >   3. Copie y guarde este valor.
+   > - Después, intente acceder directamente a su entorno pegando el identificador en la siguiente dirección URL:
    >   ```
    >   https://copilotstudio.microsoft.com/environments/<your-environment-id>/home
    >   ```
 
-1. If prompted with a **Get Started** screen, accept the default country or region and continue. Skip any welcome messages.
+1. Si aparece una pantalla **Get Started**, acepte el país o la región predeterminados y continúe. Omita los mensajes de bienvenida.
 
-1. In the bottom-left corner, select the **environment selector** that displays the name of the currently selected environment, and then choose the environment you created.
+1. En la esquina inferior izquierda, seleccione el **environment selector** que muestra el nombre del entorno seleccionado actualmente y, después, elija el entorno que creó.
 
-   ![Select your environment in the Copilot Studio.](../media/select-environment.png)
+   ![Seleccionar su entorno en Copilot Studio.](../media/select-environment.png)
 
-### Task 1.4 - Create a solution
+### Tarea 1.4: Crear una solución
 
-1. In the left navigation pane, select the ellipsis (**...**) next to your account name and then select **Solutions**.
-
-   > [!NOTE]
-   > Selecting **Solutions** may redirect you to the classic experience. If this occurs, close the classic experience. Then, select the ellipsis (**...**) next to your account name again and select **Solutions** a second time to open the solutions list.
-
-1. If prompted with a **Get Started** screen, select **Get Started** and then skip any welcome messages.
-
-1. You should see several solutions including the *Default Solution* and the *Common Data Services Default Solution*.
-
-   ![List of solutions in Maker portal.](../media/solutions-list.png)
-
-1. Select **+ New solution**.
-
-1. In the **Display name** text box, enter **`Lab Exercises`**
-
-1. Verify that **Name** is automatically populated.
-
-1. Select **+ New publisher** below the **Publisher** drop-down.
-
-1. For **Display name**, enter `Fabrikam`
-
-1. For **Name**, enter `fabrikam`
-
-1. For **Prefix**, enter `fab`
-
-1. Select **Save** to create the publisher.
+1. En el panel de navegación izquierdo, seleccione los puntos suspensivos (**...**) situados junto al nombre de su cuenta y, después, seleccione **Solutions**.
 
    > [!NOTE]
-   > If **Save** is unavailable, create the solution in [Power Apps](https://make.powerapps.com/) at `https://make.powerapps.com`.
+   > Al seleccionar **Solutions**, es posible que se le redirija a la experiencia clásica. Si esto ocurre, cierre la experiencia clásica. Después, vuelva a seleccionar los puntos suspensivos (**...**) situados junto al nombre de su cuenta y seleccione **Solutions** por segunda vez para abrir la lista de soluciones.
 
-1. Verify that **Fabrikam (fabrikam)** is selected in the **Publisher** drop-down.
+1. Si aparece una pantalla **Get Started**, seleccione **Get Started** y omita los mensajes de bienvenida.
 
-1. Select the **Set as your preferred solution** checkbox.
+1. Debería ver varias soluciones, incluidas *Default Solution* y *Common Data Services Default Solution*.
+
+   ![Lista de soluciones en Maker portal.](../media/solutions-list.png)
+
+1. Seleccione **+ New solution**.
+
+1. En el cuadro de texto **Display name**, escriba **`Lab Exercises`**.
+
+1. Compruebe que **Name** se rellene automáticamente.
+
+1. Seleccione **+ New publisher** debajo de la lista desplegable **Publisher**.
+
+1. En **Display name**, escriba `Fabrikam`.
+
+1. En **Name**, escriba `fabrikam`.
+
+1. En **Prefix**, escriba `fab`.
+
+1. Seleccione **Save** para crear el publicador.
 
    > [!NOTE]
-   > Setting this as your preferred solution ensures new assets created during later labs are added to the Lab Exercises solution by default.
+   > Si **Save** no está disponible, cree la solución en [Power Apps](https://make.powerapps.com/) en `https://make.powerapps.com`.
 
-   ![New solution.](../media/new-solution.png)
+1. Compruebe que **Fabrikam (fabrikam)** esté seleccionado en la lista desplegable **Publisher**.
 
-1. Select **Create**.
+1. Active la casilla **Set as your preferred solution**.
 
-1. Close the **Solutions** browser tab.
+   > [!NOTE]
+   > Establecerla como solución preferida garantiza que los nuevos recursos creados durante laboratorios posteriores se agreguen de manera predeterminada a la solución Lab Exercises.
 
-1. Refresh the **Copilot Studio** page.
+   ![Solución nueva.](../media/new-solution.png)
 
-You now have a Power Platform environment and solution to work in.
+1. Seleccione **Create**.
+
+1. Cierre la pestaña **Solutions** del explorador.
+
+1. Actualice la página **Copilot Studio**.
+
+Ahora dispone de un entorno y una solución de Power Platform en los que trabajar.

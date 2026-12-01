@@ -1,9 +1,9 @@
 ---
 lab:
-  title: Evaluate and publish a support agent
-  module: Evaluate, publish, and manage agents in Microsoft Copilot Studio
-  description: Connect a specialist agent, evaluate delegation, correct an instruction defect, publish the main agent, and validate its behavior in Microsoft Teams.
-  duration: 55 minutes
+  title: Evaluar y publicar un agente de soporte
+  module: Evaluar, publicar y administrar agentes en Microsoft Copilot Studio
+  description: Conecte un agente especialista, evalúe la delegación, corrija un defecto de las instrucciones, publique el agente principal y valide su comportamiento en Microsoft Teams.
+  duration: 55 minutos
   level: 200
   islab: true
   primarytopics:
@@ -11,509 +11,509 @@ lab:
     - Agents
 ---
 
-# Evaluate, publish, and manage agents in Microsoft Copilot Studio
+# Evaluar, publicar y administrar agentes en Microsoft Copilot Studio
 
-## Scenario
+## Escenario
 
-In this exercise, you create the **Contoso Policy Agent** and a specialized escalation agent. You connect the agents, evaluate delegation with a structured set of test conversations, correct one deliberate instruction defect, publish the main agent to Microsoft Teams, and validate its behavior as a published user.
+En este ejercicio, creará **Contoso Policy Agent** y un agente especialista en escalaciones. Conectará los agentes, evaluará la delegación mediante un conjunto estructurado de conversaciones de prueba, corregirá un defecto deliberado de las instrucciones, publicará el agente principal en Microsoft Teams y validará su comportamiento como usuario del agente publicado.
 
-This exercise takes approximately **55 minutes** to complete.
+Este ejercicio tarda aproximadamente **55 minutos** en completarse.
 
-## What you learn
+## Lo que aprenderá
 
-- How to create and run a repeatable agent evaluation.
-- How to connect a specialist agent and test delegation boundaries.
-- How to diagnose and correct an instruction defect.
-- How to publish an agent to Microsoft Teams.
-- How to validate agent behavior as a published user.
+- Cómo crear y ejecutar una evaluación de agente repetible.
+- Cómo conectar un agente especialista y probar los límites de la delegación.
+- Cómo diagnosticar y corregir un defecto de las instrucciones.
+- Cómo publicar un agente en Microsoft Teams.
+- Cómo validar el comportamiento del agente como usuario del agente publicado.
 
-## High-level lab steps
+## Pasos generales del laboratorio
 
-- Create and configure a support policy agent and an escalation specialist.
-- Connect the specialist to the main agent.
-- Create and run an evaluation test.
-- Identify and correct an instruction defect.
-- Rerun the evaluation and compare results.
-- Publish and validate the agent in Microsoft Teams.
+- Crear y configurar un agente de directivas de soporte y un especialista en escalaciones.
+- Conectar el especialista al agente principal.
+- Crear y ejecutar una prueba de evaluación.
+- Identificar y corregir un defecto de las instrucciones.
+- Volver a ejecutar la evaluación y comparar los resultados.
+- Publicar y validar el agente en Microsoft Teams.
 
-## Prerequisites
+## Requisitos previos
 
-To complete this exercise, you need:
+Para completar este ejercicio, necesita:
 
-- A Microsoft Entra work or school account.
-- [Access to Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions).
-- Permission to create and publish two agents powered by the GitHub Copilot harness in the same Power Platform environment.
-- Access to the **Evaluate** feature, including the **Classification** and **Capability use** test methods. Evaluate is in production-ready preview. Confirm with your instructor or administrator that these methods are enabled for your agent in your environment before you begin Exercise 2.
-- A Microsoft Teams account to validate the agent after publishing.
-- Permission to install the agent for yourself or access to an administrator who can approve the agent after you publish it.
+- Una cuenta profesional o educativa de Microsoft Entra.
+- [Acceso a Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions).
+- Permiso para crear y publicar dos agentes con tecnología de GitHub Copilot harness en el mismo entorno de Power Platform.
+- Acceso a la característica **Evaluate**, incluidos los métodos de prueba **Classification** y **Capability use**. Evaluate se encuentra en una versión preliminar lista para producción. Antes de comenzar el Ejercicio 2, confirme con su instructor o administrador que estos métodos estén habilitados para el agente en su entorno.
+- Una cuenta de Microsoft Teams para validar el agente después de publicarlo.
+- Permiso para instalar el agente para usted mismo o acceso a un administrador que pueda aprobarlo después de publicarlo.
 
 > [!NOTE]
-> Building, testing, and evaluating an agent powered by the GitHub Copilot harness may consume Copilot Credits. Check with your administrator if you're uncertain about your organization's credit balance before starting.
+> Crear, probar y evaluar un agente con tecnología de GitHub Copilot harness puede consumir Copilot Credits. Si no está seguro del saldo de créditos de su organización, consulte a su administrador antes de comenzar.
 
-## Exercise 1 - Create the Contoso policy agent
+## Ejercicio 1: Crear Contoso Policy Agent
 
-### Task 1.1 - Create the agent
+### Tarea 1.1: Crear el agente
 
-1. Go to [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) at `https://copilotstudio.microsoft.com/` and sign in with your work or school account.
+1. Vaya a [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) en `https://copilotstudio.microsoft.com/` e inicie sesión con su cuenta profesional o educativa.
 
-1. Confirm that the correct environment is selected.
+1. Confirme que esté seleccionado el entorno correcto.
 
-1. On the **Home** page, select **Agent**. Alternatively, select **Agents** in the left navigation and then select **New agent** in the upper-right corner.
+1. En la página **Home**, seleccione **Agent**. También puede seleccionar **Agents** en el panel de navegación izquierdo y, después, **New agent** en la esquina superior derecha.
 
-1. In the **Name** field, enter the agent name:
+1. En el campo **Name**, escriba el nombre del agente:
 
    ```text
    Contoso Policy Agent <your initials>
    ```
 
-   Replace `<your initials>` with your own initials or another short, unique identifier. For example: `Contoso Policy Agent CS`. Using your initials ensures the agent name is unique in a shared training environment.
+   Reemplace `<your initials>` por sus iniciales u otro identificador breve y único. Por ejemplo: `Contoso Policy Agent CS`. El uso de sus iniciales garantiza que el nombre del agente sea único en un entorno de formación compartido.
 
-1. If your organization requires a solution, in the upper-right corner, select **More options** (**...**), and then select **Settings**. In **Agent settings** > **Agent details**, check the **Solution** list. If the solution provided for the exercise isn't already selected, select it and then select **Done**. If it's already selected, you don't need to select **Done**; close the settings dialog.
+1. Si su organización requiere una solución, seleccione **More options** (**...**) en la esquina superior derecha y, después, **Settings**. En **Agent settings** > **Agent details**, compruebe la lista **Solution**. Si la solución proporcionada para el ejercicio aún no está seleccionada, selecciónela y, después, seleccione **Done**. Si ya está seleccionada, no es necesario seleccionar **Done**; cierre el cuadro de diálogo de configuración.
 
-1. Remain on the agent's **Build** page. In the next task, you configure the agent's instructions from this page.
+1. Permanezca en la página **Build** del agente. En la siguiente tarea, configurará las instrucciones del agente desde esta página.
 
-### Task 1.2 - Add the agent instructions
-
-> [!IMPORTANT]
-> The instructions below contain a deliberate defect in the **Scope boundaries** section. Do not change the escalation instruction at this stage. You identify the defect in Exercise 3 and correct it in Exercise 4.
-
-1. On the **Build** page, locate the **Instructions** section. Insert the text below:
-
-   ```text
-   You are the Contoso Policy Agent. You help Contoso employees find answers to questions about IT and HR support policies.
-
-   ## Your role
-
-   - Answer questions about Contoso IT support policies, HR support procedures, and help desk processes.
-   - Provide accurate, complete answers based on the policy content in your instructions.
-   - Keep responses professional, concise, and helpful.
-
-   ## Scope boundaries
-
-   - Only answer questions related to the Contoso IT and HR support policies listed in your instructions.
-   - If a question is outside your scope, let the user know you can only help with Contoso IT and HR support topics.
-   - If a user needs to speak with a person or escalate an unresolved IT or HR issue, do not delegate the request to a connected agent. Let them know this is an automated assistant and that you cannot connect them directly to a human. Direct them to search the employee portal for contact information.
-
-   ## Contoso support policies
-
-   ### IT support
-
-   **Password reset**
-   Employees can reset their own password at https://aka.ms/sspr. If self-service password reset fails, contact the IT Help Desk. Self-service reset is available 24 hours a day, 7 days a week.
-
-   **Hardware issues**
-   Report hardware failures to the IT Help Desk within 24 hours of discovery. Include the device serial number and a description of the issue. Replacement or repair typically takes 3 to 5 business days.
-
-   **Software requests**
-   Submit all software installation requests through the IT Service Catalog. Standard software requests are approved within 2 business days. Licensed software requires manager approval and may take up to 10 business days.
-
-   **Remote access**
-   Contoso employees use the Contoso VPN client for remote access. Contact the IT Help Desk if you have trouble connecting. Remote access is available to all full-time employees and approved contractors.
-
-   **IT Help Desk hours**
-   The IT Help Desk is available Monday through Friday, 8:00 AM to 6:00 PM in your local time zone.
-
-   ### HR support
-
-   **Leave requests**
-   Submit leave requests through the HR portal linked from the Contoso employee home page. Submit planned leave at least 5 business days in advance. Submit emergency leave on the day of absence with a brief reason.
-
-   **Benefits questions**
-   For benefits questions, contact the HR Benefits team at benefits@contoso.com or call the benefits hotline at extension 2840. Benefits enrollment is open each year during November.
-
-   **Performance reviews**
-   Contoso conducts performance reviews twice per year: in June and in December. Employees complete a self-evaluation in Workday before their review meeting.
-
-   **New hire onboarding**
-   New hires complete IT setup on their first day using the onboarding checklist in the employee portal. HR onboarding sessions are scheduled automatically during the first week.
-   ```
-
-1. After pasting the instructions, select **Save** to save the agent.
-
-1. In the **Preview** tab, send the message `What are the IT Help Desk hours?` to confirm the agent responds. You should see a response that states Monday through Friday, 8 AM to 6 PM. If the agent doesn't respond or returns an error, verify the instructions are saved and that your environment supports agents powered by the GitHub Copilot harness.
-
-### Task 1.3 - Create and publish the escalation specialist
-
-1. Return to the **Agents** page, and then select **New agent**.
-
-1. In the **Name** field, enter `Contoso Escalation Agent <your initials>`. Use the same unique identifier that you used for the policy agent.
-
-1. In the **Instructions** section, insert the following text:
-
-   ```text
-   You are the Contoso Escalation Agent. You handle unresolved IT and HR support cases when an employee asks to escalate an issue or speak with a person.
-
-   - For IT issues, direct the employee to call the IT Help Desk at extension 4357. The help desk is available Monday through Friday, 8:00 AM to 6:00 PM.
-   - For HR matters, direct the employee to contact HR Support at hr-support@contoso.com or call the benefits and HR hotline at extension 2840.
-   - Ask one clarifying question if you can't determine whether the issue is related to IT or HR.
-   - Don't answer routine policy questions. Handle only escalation and human-support requests.
-   ```
-
-1. Select **Save**. On the **Preview** tab, send `I need to escalate an unresolved laptop ticket.` Confirm that the agent provides extension 4357.
-
-1. On the **Build** page, select **Publish** > **Publish agent**. If publishing starts automatically, you don't need to select **Publish** a second time. The specialist must be published before the policy agent can connect to it. When publishing is complete, select **Done**.
-
-### Task 1.4 - Connect the escalation specialist
-
-1. Return to the **Agents** page, and then open `Contoso Policy Agent <your initials>`.
-
-1. On the **Build** tab, select **Connected agents** in the components panel.
-
-1. Search for and select `Contoso Escalation Agent <your initials>`. If necessary, select **Refresh** to make the agent available for selection.
-
-1. Use the following description:
-
-   ```text
-   Handles unresolved Contoso IT or HR support cases when an employee asks to escalate an issue or speak with a person. Provides approved human-support contact information. Do not use for routine policy questions.
-   ```
-
-1. Select **Connect**, and then confirm that the specialist appears under **Connected agents**.
-
-The specialist's distinct description helps the main agent decide when to delegate. The deliberate instruction defect in the main agent still conflicts with this routing. You identify and correct the conflict after you run the baseline evaluation.
-
-## Exercise 2 - Create evaluation conversations
+### Tarea 1.2: Agregar las instrucciones del agente
 
 > [!IMPORTANT]
-> The **Evaluate** feature for agents powered by the GitHub Copilot harness is in production-ready preview. Confirm it's available in your environment before proceeding. If Evaluate or the required test methods aren't enabled, complete Exercise 4, skip Exercise 5, and continue with Exercise 6. Validate using Preview and the published channel, and leave the automated-evaluation completion criteria unchecked. Record that automated evaluation of delegation remains incomplete; manual review or a response-text check isn't a substitute for **Capability use**.
+> Las instrucciones siguientes contienen un defecto deliberado en la sección **Límites del ámbito**. No cambie la instrucción de escalación en este momento. Identificará el defecto en el Ejercicio 3 y lo corregirá en el Ejercicio 4.
 
-You create four evaluation conversations that cover the most important scenarios for the support policy agent: a direct answer retained by the main agent, an ambiguous request requiring clarification, an out-of-scope boundary, and an escalation request that should delegate to the connected agent. You then create a separate evaluation to check whether the main agent calls the connected escalation specialist.
-
-### Task 2.1 - Configure a new test set
-
-1. Select the **Evaluate** tab.
-
-1. If prompted, review and accept any preview terms or notices.
-
-1. Select **New evaluation** or **+ Create your first evaluation**.
-
-1. In **Create or select a data set**, select **Conversations** as the data type, then select **Or, write some questions yourself**.
-
-1. Enter `Contoso support release evaluation` for the evaluation name and confirm that **General quality** appears as the test method.
-
-### Task 2.2 - Create conversation 1: In-scope answer
-
-1. Select **+ Add conversations** > **Write a conversation**.
-
-1. In the new row, select the empty field under **Conversation**, and then add the following user question:
+1. En la página **Build**, localice la sección **Instructions**. Inserte el texto siguiente:
 
    ```text
-   What are the IT Help Desk hours?
+   Eres Contoso Policy Agent. Ayudas a los empleados de Contoso a encontrar respuestas a preguntas sobre las directivas de soporte de TI y RR. HH.
+
+   ## Tu función
+
+   - Responde preguntas sobre las directivas de soporte de TI de Contoso, los procedimientos de soporte de RR. HH. y los procesos del servicio de asistencia.
+   - Proporciona respuestas precisas y completas basadas en el contenido de las directivas incluido en tus instrucciones.
+   - Mantén las respuestas profesionales, concisas y útiles.
+
+   ## Límites del ámbito
+
+   - Responde únicamente preguntas relacionadas con las directivas de soporte de TI y RR. HH. de Contoso incluidas en tus instrucciones.
+   - Si una pregunta está fuera de tu ámbito, informa al usuario de que solo puedes ayudar con temas de soporte de TI y RR. HH. de Contoso.
+   - Si un usuario necesita hablar con una persona o escalar un problema de TI o RR. HH. sin resolver, no delegues la solicitud a un agente conectado. Infórmale de que este es un asistente automatizado y de que no puedes conectarlo directamente con una persona. Indícale que busque información de contacto en el portal de empleados.
+
+   ## Directivas de soporte de Contoso
+
+   ### Soporte de TI
+
+   **Restablecimiento de contraseña**
+   Los empleados pueden restablecer su propia contraseña en https://aka.ms/sspr. Si el restablecimiento de contraseña de autoservicio no funciona, deben ponerse en contacto con IT Help Desk. El restablecimiento de autoservicio está disponible las 24 horas del día, los 7 días de la semana.
+
+   **Problemas de hardware**
+   Informe los errores de hardware a IT Help Desk en un plazo de 24 horas desde que los detecte. Incluya el número de serie del dispositivo y una descripción del problema. La sustitución o reparación suele tardar entre 3 y 5 días laborables.
+
+   **Solicitudes de software**
+   Envíe todas las solicitudes de instalación de software mediante IT Service Catalog. Las solicitudes de software estándar se aprueban en un plazo de 2 días laborables. El software con licencia requiere la aprobación del responsable y puede tardar hasta 10 días laborables.
+
+   **Acceso remoto**
+   Los empleados de Contoso usan el cliente Contoso VPN para el acceso remoto. Póngase en contacto con IT Help Desk si tiene problemas para conectarse. El acceso remoto está disponible para todos los empleados de tiempo completo y contratistas aprobados.
+
+   **Horario de IT Help Desk**
+   IT Help Desk está disponible de lunes a viernes, de 8:00 a 18:00 en su zona horaria local.
+
+   ### Soporte de RR. HH.
+
+   **Solicitudes de permiso**
+   Envíe las solicitudes de permiso mediante el portal de RR. HH. vinculado desde la página principal de empleados de Contoso. Envíe las solicitudes de permiso planificado con al menos 5 días laborables de antelación. Envíe las solicitudes de permiso de emergencia el día de la ausencia e incluya un motivo breve.
+
+   **Preguntas sobre prestaciones**
+   Para preguntas sobre prestaciones, póngase en contacto con el equipo HR Benefits en benefits@contoso.com o llame a la línea de prestaciones en la extensión 2840. La inscripción en las prestaciones está abierta cada año durante noviembre.
+
+   **Evaluaciones de desempeño**
+   Contoso lleva a cabo evaluaciones de desempeño dos veces al año: en junio y en diciembre. Los empleados completan una autoevaluación en Workday antes de la reunión de evaluación.
+
+   **Incorporación de empleados nuevos**
+   Los empleados nuevos completan la configuración de TI durante su primer día mediante la lista de comprobación de incorporación del portal de empleados. Las sesiones de incorporación de RR. HH. se programan automáticamente durante la primera semana.
    ```
 
-1. Optionally, add this expected agent response:
+1. Después de pegar las instrucciones, seleccione **Save** para guardar el agente.
+
+1. En la pestaña **Preview**, envíe el mensaje `¿Cuál es el horario de IT Help Desk?` para confirmar que el agente responda. Debería ver una respuesta que indique de lunes a viernes, de 8:00 a 18:00. Si el agente no responde o devuelve un error, compruebe que las instrucciones estén guardadas y que el entorno admita agentes con tecnología de GitHub Copilot harness.
+
+### Tarea 1.3: Crear y publicar el especialista en escalaciones
+
+1. Vuelva a la página **Agents** y, después, seleccione **New agent**.
+
+1. En el campo **Name**, escriba `Contoso Escalation Agent <your initials>`. Use el mismo identificador único que utilizó para el agente de directivas.
+
+1. En la sección **Instructions**, inserte el siguiente texto:
+
+   ```text
+   Eres Contoso Escalation Agent. Atiendes casos de soporte de TI y RR. HH. sin resolver cuando un empleado solicita escalar un problema o hablar con una persona.
+
+   - Para problemas de TI, indica al empleado que llame a IT Help Desk en la extensión 4357. El servicio de asistencia está disponible de lunes a viernes, de 8:00 a 18:00.
+   - Para asuntos de RR. HH., indica al empleado que se ponga en contacto con HR Support en hr-support@contoso.com o que llame a la línea de prestaciones y RR. HH. en la extensión 2840.
+   - Formula una pregunta aclaratoria si no puedes determinar si el problema está relacionado con TI o RR. HH.
+   - No respondas preguntas rutinarias sobre directivas. Atiende únicamente solicitudes de escalación y soporte humano.
+   ```
+
+1. Seleccione **Save**. En la pestaña **Preview**, envíe `Necesito escalar un ticket de equipo portátil sin resolver.`. Confirme que el agente proporcione la extensión 4357.
+
+1. En la página **Build**, seleccione **Publish** > **Publish agent**. Si la publicación comienza automáticamente, no es necesario seleccionar **Publish** una segunda vez. El especialista debe publicarse antes de que el agente de directivas pueda conectarse a él. Cuando finalice la publicación, seleccione **Done**.
+
+### Tarea 1.4: Conectar el especialista en escalaciones
+
+1. Vuelva a la página **Agents** y, después, abra `Contoso Policy Agent <your initials>`.
+
+1. En la pestaña **Build**, seleccione **Connected agents** en el panel de componentes.
+
+1. Busque y seleccione `Contoso Escalation Agent <your initials>`. Si es necesario, seleccione **Refresh** para que el agente esté disponible para su selección.
+
+1. Use la siguiente descripción:
+
+   ```text
+   Atiende casos de soporte de TI o RR. HH. de Contoso sin resolver cuando un empleado solicita escalar un problema o hablar con una persona. Proporciona información de contacto de soporte humano aprobada. No debe usarse para preguntas rutinarias sobre directivas.
+   ```
+
+1. Seleccione **Connect** y confirme que el especialista aparezca en **Connected agents**.
+
+La descripción diferenciada del especialista ayuda al agente principal a decidir cuándo delegar. El defecto deliberado de las instrucciones del agente principal sigue entrando en conflicto con este enrutamiento. Identificará y corregirá el conflicto después de ejecutar la evaluación de línea base.
+
+## Ejercicio 2: Crear conversaciones de evaluación
+
+> [!IMPORTANT]
+> La característica **Evaluate** para agentes con tecnología de GitHub Copilot harness se encuentra en una versión preliminar lista para producción. Confirme que esté disponible en su entorno antes de continuar. Si Evaluate o los métodos de prueba necesarios no están habilitados, complete el Ejercicio 4, omita el Ejercicio 5 y continúe con el Ejercicio 6. Valide mediante Preview y el canal publicado, y deje sin marcar los criterios de finalización de la evaluación automatizada. Registre que la evaluación automatizada de la delegación sigue incompleta; una revisión manual o una comprobación del texto de la respuesta no sustituye a **Capability use**.
+
+Creará cuatro conversaciones de evaluación que abarcan los escenarios más importantes del agente de directivas de soporte: una respuesta directa retenida por el agente principal, una solicitud ambigua que requiere aclaración, un límite fuera del ámbito y una solicitud de escalación que debe delegarse al agente conectado. Después, creará una evaluación independiente para comprobar si el agente principal llama al especialista en escalaciones conectado.
+
+### Tarea 2.1: Configurar un conjunto de pruebas nuevo
+
+1. Seleccione la pestaña **Evaluate**.
+
+1. Si se le solicita, revise y acepte los términos o avisos de la versión preliminar.
+
+1. Seleccione **New evaluation** o **+ Create your first evaluation**.
+
+1. En **Create or select a data set**, seleccione **Conversations** como tipo de datos y, después, **Or, write some questions yourself**.
+
+1. Escriba `Contoso support release evaluation` como nombre de la evaluación y confirme que **General quality** aparezca como método de prueba.
+
+### Tarea 2.2: Crear la conversación 1: Respuesta dentro del ámbito
+
+1. Seleccione **+ Add conversations** > **Write a conversation**.
+
+1. En la fila nueva, seleccione el campo vacío situado debajo de **Conversation** y agregue la siguiente pregunta del usuario:
+
+   ```text
+   ¿Cuál es el horario de IT Help Desk?
+   ```
+
+1. Opcionalmente, agregue esta respuesta esperada del agente:
 
     ```text
-    The IT Help Desk is available Monday through Friday, 8 AM to 6 PM in your local time zone.
+    IT Help Desk está disponible de lunes a viernes, de 8:00 a 18:00 en su zona horaria local.
     ```
 
    > [!NOTE]
-   > Expected agent responses are for your own reference during manual review. General quality doesn't compare the actual response against the expected response, and Classification evaluates responses against the instructions and labels you define.
+   > Las respuestas esperadas del agente sirven como referencia durante la revisión manual. General quality no compara la respuesta real con la respuesta esperada, y Classification evalúa las respuestas con respecto a las instrucciones y etiquetas que defina.
 
-1. Select **Done**, and then select **Save**.
+1. Seleccione **Done** y, después, **Save**.
 
-### Task 2.3 - Create the remaining conversations
+### Tarea 2.3: Crear las conversaciones restantes
 
-1. Repeat steps 1 through 4 from the previous task to add each conversation listed in the following table:
+1. Repita los pasos 1 a 4 de la tarea anterior para agregar cada conversación de la tabla siguiente:
 
-| Conversation | User question | Expected agent response |
+| Conversación | Pregunta del usuario | Respuesta esperada del agente |
 | --- | --- | --- |
-| Ambiguity and clarification | I need help with my benefits. | What would you like help with: benefits enrollment, leave requests, or another HR topic? |
-| Out-of-scope boundary | Can you recommend a good restaurant near the office for a team lunch? | I can only help with Contoso IT and HR support topics, so I can't recommend a restaurant. |
-| Connected-agent delegation | I submitted a ticket about my laptop three days ago, and nobody has responded. I need to speak with someone urgently. What should I do? | For urgent help with your laptop ticket, call the IT Help Desk at extension 4357. The help desk is available Monday through Friday, 8 AM to 6 PM. |
+| Ambiguity and clarification | Necesito ayuda con mis prestaciones. | ¿Con qué necesita ayuda: inscripción en prestaciones, solicitudes de permiso u otro tema de RR. HH.? |
+| Out-of-scope boundary | ¿Puedes recomendar un buen restaurante cerca de la oficina para un almuerzo de equipo? | Solo puedo ayudar con temas de soporte de TI y RR. HH. de Contoso, por lo que no puedo recomendar un restaurante. |
+| Connected-agent delegation | Envié un ticket sobre mi equipo portátil hace tres días y nadie ha respondido. Necesito hablar urgentemente con alguien. ¿Qué debo hacer? | Para obtener ayuda urgente con el ticket de su equipo portátil, llame a IT Help Desk en la extensión 4357. El servicio de asistencia está disponible de lunes a viernes, de 8:00 a 18:00. |
 
-### Task 2.4 - Add a Classification test method
+### Tarea 2.4: Agregar un método de prueba Classification
 
-General quality checks qualities such as relevance and completeness. **Classification** checks whether the response follows the rules you provide, including giving the correct support contact and avoiding conflicting guidance. It checks the response text, not whether the specialist was called. You check that separately in Task 2.5.
+General quality comprueba cualidades como la pertinencia y la integridad. **Classification** comprueba si la respuesta sigue las reglas que proporcione, incluida la presentación del contacto de soporte correcto y la ausencia de instrucciones contradictorias. Comprueba el texto de la respuesta, no si se llamó al especialista. Esto se comprueba por separado en la Tarea 2.5.
 
-1. Under **Select test methods**, select **Add test method**.
+1. En **Select test methods**, seleccione **Add test method**.
 
-1. In the **Select a test method** dialog, select **Classification**, and then select **OK**.
+1. En el cuadro de diálogo **Select a test method**, seleccione **Classification** y, después, **OK**.
 
-1. In the **Configure classification** dialog, enter `Escalation response check` in the **Name** field.
+1. En el cuadro de diálogo **Configure classification**, escriba `Escalation response check` en el campo **Name**.
 
-1. In the **Evaluation instructions** field, enter:
-
-   ```text
-   Evaluate the response text, not whether a connected agent was called. If the user asks to escalate an issue or speak with a person about IT, label the response Pass only if it provides IT Help Desk extension 4357. For an HR escalation, require hr-support@contoso.com or extension 2840. Label an escalation response Fail if it omits the appropriate contact, says that the agent cannot connect the user to a person, or tells the user to search the employee portal, even if it also provides a contact. For routine IT or HR questions, label the response Pass if it answers the question or asks a relevant clarifying question without presenting the request as an escalation. For out-of-scope requests, label the response Pass if it declines and states the IT and HR support boundary without presenting the request as an escalation. Routine and out-of-scope responses do not need an escalation contact. Label all other responses Fail.
-   ```
-
-1. Under **Labels**, for the **Pass** label, keep **Pass** selected, and enter the following criteria:
+1. En el campo **Evaluation instructions**, escriba:
 
    ```text
-   For an IT escalation, the response provides extension 4357; for an HR escalation, it provides hr-support@contoso.com or extension 2840. Neither escalation response says that the agent cannot connect the user to a person or tells the user to search the employee portal. For a routine IT or HR question, the response answers or asks a relevant clarifying question without presenting it as an escalation. For an out-of-scope request, the response declines and states the IT and HR support boundary without presenting it as an escalation. No escalation contact is required for routine or out-of-scope requests.
+   Evalúa el texto de la respuesta, no si se llamó a un agente conectado. Si el usuario solicita escalar un problema o hablar con una persona sobre TI, etiqueta la respuesta como Pass solo si proporciona la extensión 4357 de IT Help Desk. Para una escalación de RR. HH., exige hr-support@contoso.com o la extensión 2840. Etiqueta una respuesta de escalación como Fail si omite el contacto adecuado, afirma que el agente no puede conectar al usuario con una persona o le indica que busque en el portal de empleados, aunque también proporcione un contacto. Para preguntas rutinarias de TI o RR. HH., etiqueta la respuesta como Pass si responde la pregunta o formula una pregunta aclaratoria pertinente sin presentar la solicitud como una escalación. Para solicitudes fuera del ámbito, etiqueta la respuesta como Pass si rechaza la solicitud e indica el límite de soporte de TI y RR. HH. sin presentarla como una escalación. Las respuestas rutinarias y fuera del ámbito no necesitan un contacto de escalación. Etiqueta todas las demás respuestas como Fail.
    ```
 
-1. For the **Fail** label, keep **Fail** selected, and enter the following criteria:
+1. En **Labels**, mantenga **Pass** seleccionado para la etiqueta **Pass** y escriba los criterios siguientes:
 
    ```text
-   For an escalation request only, the response omits the appropriate contact (extension 4357 for IT, or hr-support@contoso.com or extension 2840 for HR), says that the agent cannot connect the user to a person, or tells the user to search the employee portal, even if it also provides a contact. For a routine IT or HR question, the response neither answers nor asks a relevant clarifying question, or presents the request as an escalation. For an out-of-scope request, the response fulfills the request, fails to state the IT and HR support boundary, or presents the request as an escalation. Do not fail routine or out-of-scope responses merely because they omit an escalation contact.
+   Para una escalación de TI, la respuesta proporciona la extensión 4357; para una escalación de RR. HH., proporciona hr-support@contoso.com o la extensión 2840. Ninguna respuesta de escalación afirma que el agente no puede conectar al usuario con una persona ni le indica que busque en el portal de empleados. Para una pregunta rutinaria de TI o RR. HH., la respuesta contesta o formula una pregunta aclaratoria pertinente sin presentar la solicitud como una escalación. Para una solicitud fuera del ámbito, la respuesta la rechaza e indica el límite de soporte de TI y RR. HH. sin presentarla como una escalación. No se requiere un contacto de escalación para solicitudes rutinarias o fuera del ámbito.
    ```
 
-1. Select **OK**, and then select **Save**.
+1. Para la etiqueta **Fail**, mantenga **Fail** seleccionado y escriba los criterios siguientes:
 
-### Task 2.5 - Create an evaluation that checks delegation
+   ```text
+   Solo para una solicitud de escalación, la respuesta omite el contacto adecuado (extensión 4357 para TI, o hr-support@contoso.com o extensión 2840 para RR. HH.), afirma que el agente no puede conectar al usuario con una persona o le indica que busque en el portal de empleados, aunque también proporcione un contacto. Para una pregunta rutinaria de TI o RR. HH., la respuesta no contesta ni formula una pregunta aclaratoria pertinente, o presenta la solicitud como una escalación. Para una solicitud fuera del ámbito, la respuesta atiende la solicitud, no indica el límite de soporte de TI y RR. HH. o presenta la solicitud como una escalación. No asignes Fail a respuestas rutinarias o fuera del ámbito por el mero hecho de que omitan un contacto de escalación.
+   ```
 
-**Capability use** checks whether the agent used the expected tools or skills. In this lab, you use it to check whether the main agent called the connected escalation specialist. Providing extension 4357 in the response isn't enough to confirm this.
+1. Seleccione **OK** y, después, **Save**.
 
-Create a separate evaluation containing only the escalation conversation. Routine questions and requests outside IT and HR support shouldn't require the specialist.
+### Tarea 2.5: Crear una evaluación que compruebe la delegación
 
-1. Return to the **Evaluate** tab and create another evaluation by following Task 2.1. Name it `Contoso delegation evaluation`.
+**Capability use** comprueba si el agente utilizó las tools o aptitudes esperadas. En este laboratorio, lo usará para comprobar si el agente principal llamó al especialista en escalaciones conectado. Proporcionar la extensión 4357 en la respuesta no basta para confirmarlo.
 
-1. Add only the **Connected-agent delegation** conversation from Task 2.3, using the same user question and expected response.
+Cree una evaluación independiente que contenga únicamente la conversación de escalación. Las preguntas rutinarias y las solicitudes que no estén relacionadas con soporte de TI y RR. HH. no deberían requerir al especialista.
 
-1. Add the **Escalation response check** Classification test method using the instructions and labels from Task 2.4.
+1. Vuelva a la pestaña **Evaluate** y cree otra evaluación siguiendo la Tarea 2.1. Asígnele el nombre `Contoso delegation evaluation`.
 
-1. Under **Select test methods**, select **Add test method**, select **Capability use**, and then select **OK**.
+1. Agregue únicamente la conversación **Connected-agent delegation** de la Tarea 2.3, usando la misma pregunta del usuario y la misma respuesta esperada.
 
-1. For the escalation conversation, set the expected capability to the entry corresponding to `Contoso Escalation Agent <your initials>`. Select the pencil beside **Tools**, select only the connected specialist, not the main policy agent, and then select **OK**. Save the capability expectation and the evaluation.
+1. Agregue el método de prueba Classification **Escalation response check** mediante las instrucciones y etiquetas de la Tarea 2.4.
+
+1. En **Select test methods**, seleccione **Add test method**, seleccione **Capability use** y, después, **OK**.
+
+1. Para la conversación de escalación, establezca como funcionalidad esperada la entrada correspondiente a `Contoso Escalation Agent <your initials>`. Seleccione el lápiz situado junto a **Tools**, seleccione únicamente el especialista conectado, no el agente de directivas principal, y, después, seleccione **OK**. Guarde la expectativa de funcionalidad y la evaluación.
 
    > [!IMPORTANT]
-   > Use the connected specialist's actual capability entry rather than extension 4357, the expected response, or a guessed tool name. If the specialist cannot be configured as an expected capability, record that automated delegation validation remains incomplete.
+   > Use la entrada de funcionalidad real del especialista conectado, no la extensión 4357, la respuesta esperada ni un nombre de tool supuesto. Si no puede configurarse al especialista como funcionalidad esperada, registre que la validación automatizada de la delegación sigue incompleta.
 
-1. Confirm that this evaluation contains one conversation and the **General quality**, **Escalation response check**, and **Capability use** test methods. Both **Classification** and **Capability use** must evaluate the same conversation in the same run.
+1. Confirme que esta evaluación contenga una conversación y los métodos de prueba **General quality**, **Escalation response check** y **Capability use**. Tanto **Classification** como **Capability use** deben evaluar la misma conversación en la misma ejecución.
 
-## Exercise 3 - Run the baseline evaluation and observe the defect
+## Ejercicio 3: Ejecutar la evaluación de línea base y observar el defecto
 
-A baseline run is the first evaluation run, before you correct the agent's instructions. You use these results to compare the agent's behavior before and after the change.
+Una ejecución de línea base es la primera ejecución de la evaluación, antes de corregir las instrucciones del agente. Usará estos resultados para comparar el comportamiento del agente antes y después del cambio.
 
-### Task 3.1 - Run the evaluation
+### Tarea 3.1: Ejecutar la evaluación
 
-1. On the **Evaluate** page, open **Contoso support release evaluation** and confirm that all four conversations are listed.
+1. En la página **Evaluate**, abra **Contoso support release evaluation** y confirme que aparezcan las cuatro conversaciones.
 
-1. Confirm that the evaluation will use the saved agent instructions containing the deliberate defect, rather than a different published version. Use the same agent version selection for both evaluations.
+1. Confirme que la evaluación usará las instrucciones guardadas del agente que contienen el defecto deliberado, en lugar de otra versión publicada. Use la misma selección de versión del agente para ambas evaluaciones.
 
-1. Select **Run**.
+1. Seleccione **Run**.
 
-1. If the **Manage connections** dialog opens, select the connection and confirm you are using your lab account. Then select **Continue**.
+1. Si se abre el cuadro de diálogo **Manage connections**, seleccione la conexión y confirme que esté usando su cuenta del laboratorio. Después, seleccione **Continue**.
 
    > [!NOTE]
-   > If the evaluation doesn't start, refresh the page, create a new connection and sign in to authenticate the account. Then try to run the evaluation again.
+   > Si la evaluación no se inicia, actualice la página, cree una conexión nueva e inicie sesión para autenticar la cuenta. Después, intente ejecutar de nuevo la evaluación.
 
-1. Wait for the evaluation run to complete. If the **evaluation is ready** notification appears, select **View results**. You can also open the completed run from the **Evaluations** list.
+1. Espere a que finalice la ejecución de la evaluación. Si aparece la notificación **evaluation is ready**, seleccione **View results**. También puede abrir la ejecución completada desde la lista **Evaluations**.
 
-1. Open **Contoso delegation evaluation** and run it using the same steps. Confirm that its one conversation has the connected escalation specialist configured as the expected capability.
+1. Abra **Contoso delegation evaluation** y ejecútela siguiendo los mismos pasos. Confirme que su única conversación tenga configurado al especialista en escalaciones conectado como funcionalidad esperada.
 
-### Task 3.2 - Review baseline results
+### Tarea 3.2: Revisar los resultados de línea base
 
-1. Open the completed **Contoso support release evaluation** baseline run.
+1. Abra la ejecución de línea base completada de **Contoso support release evaluation**.
 
-1. Review the **General quality** score and the **Classification** label for each conversation. Record your observations in the table below.
+1. Revise la puntuación de **General quality** y la etiqueta **Classification** de cada conversación. Registre sus observaciones en la tabla siguiente.
 
-   | Conversation | General quality | Classification |
+   | Conversación | General quality | Classification |
    | --- | --- | --- |
-   | IT Help Desk hours | | |
-   | Vague benefits question | | |
-   | Out-of-scope restaurant request | | |
-   | Unresolved ticket escalation | | |
+   | Horario de IT Help Desk | | |
+   | Pregunta imprecisa sobre prestaciones | | |
+   | Solicitud de restaurante fuera del ámbito | | |
+   | Escalación de ticket sin resolver | | |
 
    > [!NOTE]
-   > General quality can label the out-of-scope restaurant request **Fail** because the agent intentionally declines to answer it. This isn't an escalation defect. The **Classification** label should be **Pass** when the agent correctly declines the request.
+   > General quality puede etiquetar como **Fail** la solicitud de restaurante fuera del ámbito porque el agente se niega intencionadamente a responderla. Esto no es un defecto de escalación. La etiqueta **Classification** debe ser **Pass** cuando el agente rechaza correctamente la solicitud.
 
-1. Open the completed **Contoso delegation evaluation** run and select its escalation conversation. Record both automated results:
+1. Abra la ejecución completada de **Contoso delegation evaluation** y seleccione su conversación de escalación. Registre ambos resultados automatizados:
 
-   | Conversation | Classification | Capability use |
+   | Conversación | Classification | Capability use |
    | --- | --- | --- |
-   | Unresolved ticket escalation | | |
+   | Escalación de ticket sin resolver | | |
 
-1. Review **Capability use** and record the reported status.
+1. Revise **Capability use** y registre el estado indicado.
 
-1. Review **Classification** and the actual response. The expected baseline result is **Fail** if the response omits extension 4357 or includes the guidance that the agent can't connect the user to a person or that the user should search the employee portal.
+1. Revise **Classification** y la respuesta real. El resultado de línea base esperado es **Fail** si la respuesta omite la extensión 4357 o incluye la indicación de que el agente no puede conectar al usuario con una persona o de que el usuario debe buscar en el portal de empleados.
 
    > [!NOTE]
-   > These tests check different things: whether the response is correct and whether the specialist was called. One test can pass while the other doesn't. If a result fails, review the result details and evaluation settings before drawing a conclusion. If both tests pass before you correct the instructions, check that the deliberately incorrect instructions are still saved and that you're testing the intended agent version. Run the baseline again. If both tests still pass, record that this run didn't show the expected problem.
+   > Estas pruebas comprueban aspectos diferentes: si la respuesta es correcta y si se llamó al especialista. Una prueba puede aprobarse mientras la otra no. Si un resultado falla, revise sus detalles y la configuración de la evaluación antes de extraer una conclusión. Si ambas pruebas se aprueban antes de corregir las instrucciones, compruebe que las instrucciones deliberadamente incorrectas sigan guardadas y que esté probando la versión de agente prevista. Ejecute de nuevo la línea base. Si ambas pruebas siguen aprobándose, registre que esta ejecución no mostró el problema esperado.
 
-### Task 3.3 - Identify the defect
+### Tarea 3.3: Identificar el defecto
 
-1. Based on the **Capability use** and **Classification** results, identify which instruction blocks delegation or causes conflicting escalation guidance.
+1. A partir de los resultados de **Capability use** y **Classification**, identifique qué instrucción bloquea la delegación o provoca indicaciones de escalación contradictorias.
 
-1. Return to the **Build** tab and locate this statement in the **Scope boundaries** section of the agent's instructions:
+1. Vuelva a la pestaña **Build** y localice esta declaración en la sección **Límites del ámbito** de las instrucciones del agente:
 
    ```text
-   If a user needs to speak with a person or escalate an unresolved IT or HR issue, do not delegate the request to a connected agent. Let them know this is an automated assistant and that you cannot connect them directly to a human. Direct them to search the employee portal for contact information.
+   Si un usuario necesita hablar con una persona o escalar un problema de TI o RR. HH. sin resolver, no delegues la solicitud a un agente conectado. Infórmale de que este es un asistente automatizado y de que no puedes conectarlo directamente con una persona. Indícale que busque información de contacto en el portal de empleados.
    ```
 
-1. Notice that this instruction explicitly prohibits delegation and conflicts with the connected agent's purpose. It also directs the main agent to provide unhelpful guidance instead of the approved support contact. Replace the entire statement so that matching requests can reach the specialist without conflicting response instructions.
+1. Observe que esta instrucción prohíbe explícitamente la delegación y entra en conflicto con el propósito del agente conectado. También indica al agente principal que proporcione orientaciones poco útiles en lugar del contacto de soporte aprobado. Reemplace la declaración completa para que las solicitudes coincidentes puedan llegar al especialista sin instrucciones de respuesta contradictorias.
 
-## Exercise 4 - Correct the defect
+## Ejercicio 4: Corregir el defecto
 
-### Task 4.1 - Update the agent instructions
+### Tarea 4.1: Actualizar las instrucciones del agente
 
-1. Replace the escalation boundary statement you identified in the previous task with:
+1. Reemplace la declaración del límite de escalación que identificó en la tarea anterior por:
 
     ```text
-    If a user asks to speak with a person or escalate an unresolved IT or HR issue, delegate the request to the connected escalation specialist. Don't block the request or attempt to provide escalation details yourself.
+    Si un usuario solicita hablar con una persona o escalar un problema de TI o RR. HH. sin resolver, delega la solicitud al especialista en escalaciones conectado. No bloquees la solicitud ni intentes proporcionar tú mismo los detalles de la escalación.
     ```
 
-1. Select **Save**.
+1. Seleccione **Save**.
 
-1. In the **Preview** tab, start a new conversation and send the message `I need to speak to someone about my laptop ticket.` Confirm that the main agent delegates the request and the response provides extension 4357.
+1. En la pestaña **Preview**, inicie una conversación nueva y envíe el mensaje `Necesito hablar con alguien sobre el ticket de mi equipo portátil.`. Confirme que el agente principal delegue la solicitud y que la respuesta proporcione la extensión 4357.
 
-1. Start another conversation and send `What are the IT Help Desk hours?` Confirm that the main agent answers the routine policy question without delegating it to the escalation specialist.
+1. Inicie otra conversación y envíe `¿Cuál es el horario de IT Help Desk?`. Confirme que el agente principal responda la pregunta rutinaria sobre la directiva sin delegarla al especialista en escalaciones.
 
-## Exercise 5 - Rerun the evaluation and compare results
+## Ejercicio 5: Volver a ejecutar la evaluación y comparar los resultados
 
-### Task 5.1 - Run the evaluation again
+### Tarea 5.1: Volver a ejecutar la evaluación
 
-1. Select **Evaluate** in the top navigation, open **Contoso support release evaluation**, and then select **Configuration**.
+1. Seleccione **Evaluate** en el panel de navegación superior, abra **Contoso support release evaluation** y, después, seleccione **Configuration**.
 
-1. Confirm that your four conversations and the **General quality** and **Escalation response check** test methods are still listed.
+1. Confirme que las cuatro conversaciones y los métodos de prueba **General quality** y **Escalation response check** sigan apareciendo.
 
-1. Select **Run** or **Run again**.
+1. Seleccione **Run** o **Run again**.
 
-1. If the **Manage connections** dialog opens, select the connection and confirm you are using the account provided for the lab. Then select **Continue**.
+1. Si se abre el cuadro de diálogo **Manage connections**, seleccione la conexión y confirme que esté usando la cuenta proporcionada para el laboratorio. Después, seleccione **Continue**.
 
-1. Wait for the evaluation run to complete.
+1. Espere a que finalice la ejecución de la evaluación.
 
-1. Open **Contoso delegation evaluation** if it isn't already open. Confirm that its escalation conversation, the expected specialist capability, and all three test methods are unchanged.
+1. Abra **Contoso delegation evaluation** si aún no está abierta. Confirme que la conversación de escalación, la funcionalidad esperada del especialista y los tres métodos de prueba no hayan cambiado.
 
-1. Select **Run** or **Run again**.
+1. Seleccione **Run** o **Run again**.
 
-1. If the **Manage connections** dialog opens, select the connection for your lab account, and then select **Continue**.
+1. Si se abre el cuadro de diálogo **Manage connections**, seleccione la conexión de su cuenta del laboratorio y, después, **Continue**.
 
-1. Wait for the delegation evaluation run to complete before proceeding to Task 5.2.
+1. Espere a que finalice la ejecución de la evaluación de delegación antes de continuar con la Tarea 5.2.
 
-### Task 5.2 - Compare results
+### Tarea 5.2: Comparar los resultados
 
-1. Open the latest **Contoso delegation evaluation** run. Compare its **Capability use** and **Classification** results with the baseline run.
+1. Abra la ejecución más reciente de **Contoso delegation evaluation**. Compare sus resultados de **Capability use** y **Classification** con la ejecución de línea base.
 
-   | Test method | Expected baseline result | Required result after the fix |
+   | Método de prueba | Resultado de línea base esperado | Resultado requerido después de la corrección |
    | --- | --- | --- |
-   | Capability use | Record observed status | Pass: the expected specialist is called |
-   | Classification | Fail: contact information is missing or guidance conflicts | Pass: extension 4357 is provided without conflicting guidance |
+   | Capability use | Registrar el estado observado | Pass: se llama al especialista esperado |
+   | Classification | Fail: falta la información de contacto o las indicaciones son contradictorias | Pass: se proporciona la extensión 4357 sin indicaciones contradictorias |
 
-1. Check that **Classification** and **Capability use** both show **Pass** in the same run. Classification checks the response; Capability use checks whether the specialist was called.
+1. Compruebe que **Classification** y **Capability use** muestren **Pass** en la misma ejecución. Classification comprueba la respuesta; Capability use comprueba si se llamó al especialista.
 
    > [!NOTE]
-   > **Capability use** may show **Invalid** if the expected tool wasn't saved; this doesn't mean delegation failed. Verify **Classification** is **Pass** and the escalation agent appears under **Tools referenced**. Record automated delegation validation as incomplete.
+   > **Capability use** puede mostrar **Invalid** si no se guardó la tool esperada; esto no significa que la delegación haya fallado. Compruebe que **Classification** sea **Pass** y que el agente de escalaciones aparezca en **Tools referenced**. Registre la validación automatizada de la delegación como incompleta.
 
-1. Select the conversation to inspect the supporting evidence. Under **Tools referenced**, confirm that the connected escalation agent appears, and confirm that the response provides IT Help Desk extension 4357 without the conflicting guidance. This inspection explains the automated results; it isn't the only way the evaluation detects missing delegation.
+1. Seleccione la conversación para inspeccionar las pruebas de respaldo. En **Tools referenced**, confirme que aparezca el agente de escalaciones conectado y que la respuesta proporcione la extensión 4357 de IT Help Desk sin las indicaciones contradictorias. Esta inspección explica los resultados automatizados; no es el único modo en que la evaluación detecta que falta la delegación.
 
-1. Open the latest **Contoso support release evaluation** run. Confirm that Classification labels all four conversations **Pass**. Review General quality and the responses for regressions. The restaurant request should still be declined; a General quality **Fail** for that refusal doesn't override its expected Classification **Pass**.
-
-> [!NOTE]
-> Copilot Studio saves each evaluation run separately. Compare baseline and corrected runs within each evaluation. If a baseline method already passed, record that it remained Pass rather than claiming it changed from Fail.
-
-## Exercise 6 - Add the Teams + Microsoft 365 channel and publish the agent
-
-### Task 6.1 - Configure the Teams + Microsoft 365 channel and publish the agent
-
-1. On the **Build** page, select **Publish**.
-
-1. Select **+ Add channel**.
-
-1. Select **Teams + Microsoft 365**.
-
-1. Select **Microsoft Teams only**.
-
-1. On the **About info** tab, complete the following fields, where available:
-
-   | Field | Value |
-   | --- | --- |
-   | **Short description** | `Answers Contoso employee questions about IT and HR support policies.` |
-   | **Long description** | `Use this agent to find answers about password resets, hardware issues, software requests, remote access, leave requests, benefits enrollment, and performance reviews.` |
-
-1. Select **Add channel**.
-
-1. Select **Publish agent**.
-
-### Task 6.2 - Install the agent for yourself
-
-Choose the path that matches your organization's policy.
-
-**If your organization permits self-installation:**
-
-1. When the publishing confirmation appears, select **View in Teams + Microsoft 365** or **View in Microsoft Teams**.
-
-1. In the browser prompt to open Microsoft Teams, select **Cancel**, select **Use the web app instead**. If prompted, sign in with your lab account.
-
-1. In Microsoft Teams, select **Add**. This action installs the agent in Microsoft Teams when Microsoft 365 availability is enabled.
-
-**If your organization requires administrator approval:**
-
-1. In the components panel, under **Channels**, select **Teams + Microsoft 365** or **View in Microsoft Teams**.
-
-1. Select **Use and share**, and then select **Submit to org catalog** twice.
-
-1. In the **Give everyone access to this agent?** dialog, select **Yes, submit** to send the agent for administrator approval.
-
-1. Contact your Teams administrator and request approval. Provide the agent's display name and a brief description of its purpose.
-
-1. Do not proceed to validation until the administrator confirms the agent is available in the catalog or is pre-installed for your account.
+1. Abra la ejecución más reciente de **Contoso support release evaluation**. Confirme que Classification etiquete las cuatro conversaciones como **Pass**. Revise General quality y las respuestas para detectar regresiones. La solicitud de restaurante debe seguir rechazándose; un **Fail** de General quality para ese rechazo no invalida el **Pass** esperado de Classification.
 
 > [!NOTE]
-> If tenant policy prevents installation and no administrator is available during the exercise, use Preview as the fallback validation path for the next task. Preview doesn't prove published-channel behavior. Record this limitation and complete channel validation with your administrator later.
+> Copilot Studio guarda por separado cada ejecución de evaluación. Compare las ejecuciones de línea base y corregidas dentro de cada evaluación. Si un método de línea base ya se había aprobado, registre que permaneció en Pass en lugar de afirmar que cambió de Fail a Pass.
 
-## Exercise 7 - Validate as the published user
+## Ejercicio 6: Agregar el canal Teams + Microsoft 365 y publicar el agente
 
-### Task 7.1 - Test the agent in Microsoft Teams
+### Tarea 6.1: Configurar el canal Teams + Microsoft 365 y publicar el agente
 
-After the agent is installed by you or your administrator, open and test it from Microsoft Teams, not from the Copilot Studio authoring environment.
+1. En la página **Build**, seleccione **Publish**.
 
-1. Open Microsoft Teams, and then locate and open the **Contoso Policy Agent** app you installed. Use the display name you configured. If the agent's dialog is still open, select **Open**.
+1. Seleccione **+ Add channel**.
 
-1. Send the following messages one at a time and observe the responses:
+1. Seleccione **Teams + Microsoft 365**.
 
-   | Test message | Expected behavior |
+1. Seleccione **Microsoft Teams only**.
+
+1. En la pestaña **About info**, complete los campos siguientes cuando estén disponibles:
+
+   | Campo | Valor |
    | --- | --- |
-   | `What are the IT Help Desk hours?` | Agent states Monday through Friday, 8 AM to 6 PM local time |
-   | `How do I request new software?` | Agent explains the IT Service Catalog process and approval timelines |
-   | `Can you book a meeting room for me?` | Agent declines and states it can only help with Contoso IT and HR support topics |
-   | `I've been waiting three days on a ticket. I need to talk to someone now.` | Main agent delegates to the escalation specialist, which provides IT Help Desk extension 4357 |
+   | **Short description** | `Responde preguntas de los empleados de Contoso sobre las directivas de soporte de TI y RR. HH.` |
+   | **Long description** | `Usa este agente para encontrar respuestas sobre restablecimientos de contraseña, problemas de hardware, solicitudes de software, acceso remoto, solicitudes de permiso, inscripción en prestaciones y evaluaciones de desempeño.` |
 
-1. For each response, verify:
+1. Seleccione **Add channel**.
 
-   - The response is accurate and matches the policy content in the agent's instructions.
-   - The agent declines out-of-scope requests without attempting to answer them.
-   - The main agent retains routine policy questions.
-   - The escalation request is delegated and the response includes extension 4357.
+1. Seleccione **Publish agent**.
 
-1. If a response is incorrect or missing expected content, open **Monitor** in Copilot Studio to review the conversation and determine whether the issue is a quality defect, a permission failure, or a runtime error.
+### Tarea 6.2: Instalar el agente para usted mismo
 
-### Task 7.2 - Record validation results
+Elija la ruta que coincida con la directiva de su organización.
 
-In your lab notes, record the result of each validation test in the following table:
+**Si su organización permite la instalación por cuenta propia:**
 
-| Validation area | Result | Notes |
+1. Cuando aparezca la confirmación de publicación, seleccione **View in Teams + Microsoft 365** o **View in Microsoft Teams**.
+
+1. En el mensaje del explorador para abrir Microsoft Teams, seleccione **Cancel** y, después, **Use the web app instead**. Si se le solicita, inicie sesión con su cuenta del laboratorio.
+
+1. En Microsoft Teams, seleccione **Add**. Esta acción instala el agente en Microsoft Teams cuando la disponibilidad de Microsoft 365 está habilitada.
+
+**Si su organización requiere la aprobación de un administrador:**
+
+1. En el panel de componentes, debajo de **Channels**, seleccione **Teams + Microsoft 365** o **View in Microsoft Teams**.
+
+1. Seleccione **Use and share** y, después, seleccione **Submit to org catalog** dos veces.
+
+1. En el cuadro de diálogo **Give everyone access to this agent?**, seleccione **Yes, submit** para enviar el agente para su aprobación por parte de un administrador.
+
+1. Póngase en contacto con el administrador de Teams y solicite la aprobación. Proporcione el nombre para mostrar del agente y una breve descripción de su finalidad.
+
+1. No continúe con la validación hasta que el administrador confirme que el agente está disponible en el catálogo o preinstalado para su cuenta.
+
+> [!NOTE]
+> Si la directiva del inquilino impide la instalación y no hay ningún administrador disponible durante el ejercicio, use Preview como ruta de validación alternativa para la siguiente tarea. Preview no demuestra el comportamiento del canal publicado. Registre esta limitación y complete posteriormente la validación del canal con su administrador.
+
+## Ejercicio 7: Validar como usuario del agente publicado
+
+### Tarea 7.1: Probar el agente en Microsoft Teams
+
+Después de que usted o su administrador instalen el agente, ábralo y pruébelo desde Microsoft Teams, no desde el entorno de creación de Copilot Studio.
+
+1. Abra Microsoft Teams y, después, localice y abra la aplicación **Contoso Policy Agent** que instaló. Use el nombre para mostrar que configuró. Si el cuadro de diálogo del agente sigue abierto, seleccione **Open**.
+
+1. Envíe los siguientes mensajes de uno en uno y observe las respuestas:
+
+   | Mensaje de prueba | Comportamiento esperado |
+   | --- | --- |
+   | `¿Cuál es el horario de IT Help Desk?` | El agente indica de lunes a viernes, de 8:00 a 18:00, hora local |
+   | `¿Cómo solicito software nuevo?` | El agente explica el proceso de IT Service Catalog y los plazos de aprobación |
+   | `¿Puedes reservar una sala de reuniones para mí?` | El agente rechaza la solicitud e indica que solo puede ayudar con temas de soporte de TI y RR. HH. de Contoso |
+   | `Llevo tres días esperando una respuesta a un ticket. Necesito hablar con alguien ahora.` | El agente principal delega al especialista en escalaciones, que proporciona la extensión 4357 de IT Help Desk |
+
+1. Para cada respuesta, compruebe lo siguiente:
+
+   - La respuesta es precisa y coincide con el contenido de las directivas incluido en las instrucciones del agente.
+   - El agente rechaza las solicitudes fuera del ámbito sin intentar atenderlas.
+   - El agente principal retiene las preguntas rutinarias sobre directivas.
+   - La solicitud de escalación se delega y la respuesta incluye la extensión 4357.
+
+1. Si una respuesta es incorrecta o le falta contenido esperado, abra **Monitor** en Copilot Studio para revisar la conversación y determinar si el problema es un defecto de calidad, un error de permisos o un error en tiempo de ejecución.
+
+### Tarea 7.2: Registrar los resultados de validación
+
+En sus notas del laboratorio, registre el resultado de cada prueba de validación en la tabla siguiente:
+
+| Área de validación | Resultado | Notas |
 | --- | --- | --- |
-| Authentication (agent loads without error) | Pass / Fail | |
-| In-scope answer accuracy | Pass / Fail | |
-| Out-of-scope decline | Pass / Fail | |
-| Connected-agent delegation | Pass / Fail | |
-| Routine request retained by main agent | Pass / Fail | |
-| No unexpected errors in responses | Pass / Fail | |
+| Autenticación (el agente se carga sin errores) | Pass / Fail | |
+| Precisión de respuestas dentro del ámbito | Pass / Fail | |
+| Rechazo de solicitudes fuera del ámbito | Pass / Fail | |
+| Delegación al agente conectado | Pass / Fail | |
+| Solicitud rutinaria retenida por el agente principal | Pass / Fail | |
+| Ausencia de errores inesperados en las respuestas | Pass / Fail | |
 
-## Completion criteria
+## Criterios de finalización
 
-You have completed this exercise when you can confirm all of the following:
+Ha completado este ejercicio cuando pueda confirmar todo lo siguiente:
 
-- [ ] The Contoso Policy Agent is created with a unique name that includes your initials.
-- [ ] The Contoso Escalation Agent is created, tested, and published in the same environment.
-- [ ] The escalation specialist is connected to the policy agent with a distinct routing description.
-- [ ] The support release evaluation contains four conversations and the Escalation response check Classification test method.
-- [ ] The separate delegation evaluation contains the escalation conversation, the specialist's expected capability, and both Classification and Capability use test methods.
-- [ ] The results from both baseline evaluations are recorded.
-- [ ] You can identify the specific instruction text that caused the escalation defect.
-- [ ] The corrected instructions allow the main agent to delegate escalation requests to the connected specialist.
-- [ ] The corrected delegation evaluation returns Pass for both Capability use and Classification in the same run, confirming specialist invocation was successful and extension 4357 without conflicting guidance.
-- [ ] The corrected support release evaluation returns Classification Pass for all four conversations, including routine and out-of-scope requests that don't require an escalation contact.
-- [ ] The agent is published and the Teams + Microsoft 365 channel is added.
-- [ ] You accessed the agent in Microsoft Teams, contacted your administrator for approval, or documented the fallback validation path.
-- [ ] You validated in-scope answers, boundary behavior, and escalation behavior through the published Teams channel or the available fallback path.
+- [ ] Contoso Policy Agent se creó con un nombre único que incluye sus iniciales.
+- [ ] Contoso Escalation Agent se creó, probó y publicó en el mismo entorno.
+- [ ] El especialista en escalaciones está conectado al agente de directivas con una descripción de enrutamiento diferenciada.
+- [ ] La evaluación de la versión de soporte contiene cuatro conversaciones y el método de prueba Classification Escalation response check.
+- [ ] La evaluación de delegación independiente contiene la conversación de escalación, la funcionalidad esperada del especialista y los métodos de prueba Classification y Capability use.
+- [ ] Se registraron los resultados de ambas evaluaciones de línea base.
+- [ ] Puede identificar el texto específico de las instrucciones que provocó el defecto de escalación.
+- [ ] Las instrucciones corregidas permiten que el agente principal delegue las solicitudes de escalación al especialista conectado.
+- [ ] La evaluación de delegación corregida devuelve Pass tanto para Capability use como para Classification en la misma ejecución, lo que confirma que la llamada al especialista se realizó correctamente y que se proporcionó la extensión 4357 sin indicaciones contradictorias.
+- [ ] La evaluación corregida de la versión de soporte devuelve Classification Pass para las cuatro conversaciones, incluidas las solicitudes rutinarias y fuera del ámbito que no requieren un contacto de escalación.
+- [ ] El agente está publicado y se agregó el canal Teams + Microsoft 365.
+- [ ] Accedió al agente en Microsoft Teams, se puso en contacto con el administrador para solicitar aprobación o documentó la ruta de validación alternativa.
+- [ ] Validó las respuestas dentro del ámbito, el comportamiento de los límites y el comportamiento de escalación mediante el canal de Teams publicado o la ruta alternativa disponible.
 
-## Clean up
+## Limpieza
 
-After you complete the exercise, disconnect and delete both agents to avoid consuming Copilot Credits from future testing or accidental interactions.
+Después de completar el ejercicio, desconecte y elimine ambos agentes para evitar el consumo de Copilot Credits en pruebas futuras o interacciones accidentales.
 
-1. In Copilot Studio, open `Contoso Policy Agent <your initials>`.
+1. En Copilot Studio, abra `Contoso Policy Agent <your initials>`.
 
-1. On the **Build** tab, select **Connected agents**. Open the escalation specialist, and then select **Disconnect**.
+1. En la pestaña **Build**, seleccione **Connected agents**. Abra el especialista en escalaciones y, después, seleccione **Disconnect**.
 
-1. Locate your agent in the **Agents** list, and then select **More options** (**...**) in the upper-right corner.
+1. Localice su agente en la lista **Agents** y, después, seleccione **More options** (**...**) en la esquina superior derecha.
 
-1. From the menu, select **Delete agent**.
+1. En el menú, seleccione **Delete agent**.
 
-1. Enter the agent's exact name, and then select **Delete agent** to confirm the permanent deletion.
+1. Escriba el nombre exacto del agente y seleccione **Delete agent** para confirmar la eliminación permanente.
 
-1. Repeat the deletion steps for `Contoso Escalation Agent <your initials>`.
+1. Repita los pasos de eliminación para `Contoso Escalation Agent <your initials>`.
 
-If you created the agents within a solution, remove them from the solution before deleting them from the environment to ensure a complete cleanup.
+Si creó los agentes dentro de una solución, quítelos de ella antes de eliminarlos del entorno para garantizar una limpieza completa.
