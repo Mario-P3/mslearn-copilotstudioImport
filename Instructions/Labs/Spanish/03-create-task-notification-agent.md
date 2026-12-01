@@ -15,11 +15,11 @@ lab:
 
 ## Escenario
 
-En este ejercicio, crearás el **Agente de alertas de tareas de Contoso**, un flujo de trabajo independiente que envía correos electrónicos de notificación de tareas, agregarás el flujo de trabajo al agente como una herramienta con confirmación del usuario final y ejecutarás las cuatro rutas de prueba requeridas.
+En este ejercicio, creará el **Agente de alertas de tareas de Contoso**, un flujo de trabajo independiente que envía correos electrónicos de notificación de tareas, agregará el flujo de trabajo al agente como una herramienta con confirmación del usuario final y ejecutará las cuatro rutas de prueba requeridas.
 
 Completar este ejercicio toma aproximadamente **55 minutos**.
 
-## Lo que aprenderás
+## Lo que aprenderá
 
 - Cómo crear un flujo de trabajo independiente para un agente.
 - Cómo definir las entradas y salidas del flujo de trabajo.
@@ -36,7 +36,7 @@ Completar este ejercicio toma aproximadamente **55 minutos**.
 
 ## Requisitos previos
 
-Para completar este ejercicio, necesitas:
+Para completar este ejercicio, necesita:
 
 - Una cuenta profesional o educativa de Microsoft Entra.
 - [Acceso a Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions).

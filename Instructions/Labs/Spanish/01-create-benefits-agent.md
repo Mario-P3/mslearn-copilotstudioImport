@@ -15,11 +15,11 @@ Laboratorio:
 
 ## Escenario
 
-En este ejercicio, crearás el **Asistente de Beneficios de Contoso**, un agente con la plataforma GitHub Copilot. Añadirás fuentes de conocimiento de la empresa y del gobierno, definirás el comportamiento del agente, configurarás su experiencia de inicio y perfeccionarás una instrucción tras realizar las pruebas.
+En este ejercicio, creará el **Asistente de Beneficios de Contoso**, un agente con la plataforma GitHub Copilot. Añadirás fuentes de conocimiento de la empresa y del gobierno, definirás el comportamiento del agente, configurarás su experiencia de inicio y perfeccionarás una instrucción tras realizar las pruebas.
 
-Este ejercicio tarda aproximadamente **40 minutos**.
+Completar este ejercicio toma aproximadamente **40 minutos**.
 
-## Lo que aprenderás
+## Lo que aprenderá
 
 - Cómo crear un agente guiado por instrucciones.
 - Cómo integrar el conocimiento de la empresa y de sitios web públicos en un agente.
